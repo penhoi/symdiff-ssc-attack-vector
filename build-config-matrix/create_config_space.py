@@ -2,59 +2,68 @@ import tkinter as tk
 from tkinter import messagebox
 import json
 
+# --- Define Compiler Applicability Vectors ---
+# This makes the configuration table below easier to read and maintain.
+GCC_ONLY = ["gcc"]
+CLANG_ONLY = ["clang"]
+GCC_AND_CLANG = ["gcc", "clang"]
+
 # This is the complete master configuration with all axes.
-# The GUI will dynamically create a checkbox for each key (except 'compiler').
+# It now uses the variables above for better readability.
 MASTER_CONFIG_SPACE = {
     "compiler": ["gcc", "clang"],
     "optimization_level": [
-        {"flags": ["-O0"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-O2"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-O3"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-Os"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-Ofast"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-Og"], "compilers": ["gcc", "clang"]},
+        {"flags": ["-O0"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-O2"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-O3"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-Os"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-Ofast"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-Og"], "compilers": GCC_AND_CLANG},
     ],
     "build_method": [
-        {"name": "separated", "flags": [], "compilers": ["gcc", "clang"]},
-        {"name": "combined", "flags": [], "compilers": ["gcc", "clang"]},
+        {"name": "separated", "flags": [], "compilers": GCC_AND_CLANG},
+        {"name": "combined", "flags": [], "compilers": GCC_AND_CLANG},
     ],
     "link_mode": [
-        {"name": "executable", "flags": [], "compilers": ["gcc", "clang"]},
-        {"name": "shared", "flags": ["-shared"], "compilers": ["gcc", "clang"]},
-        {"name": "executable_with_lib", "flags": [], "compilers": ["gcc", "clang"]},
+        {"name": "executable", "flags": [], "compilers": GCC_AND_CLANG},
+        {"name": "shared", "flags": ["-shared"], "compilers": GCC_AND_CLANG},
+        {"name": "executable_with_lib", "flags": [], "compilers": GCC_AND_CLANG},
     ],
     "position_independence": [
-        {"flags": [], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fPIE"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fPIC"], "compilers": ["gcc", "clang"]},
+        {"flags": [], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fPIE"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fPIC"], "compilers": GCC_AND_CLANG},
     ],
     "lto_mode": [
-        {"flags": [], "compilers": ["gcc", "clang"]},
-        {"flags": ["-flto"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-flto=thin"], "compilers": ["clang"]},
+        {"flags": [], "compilers": GCC_AND_CLANG},
+        {"flags": ["-flto"], "compilers": GCC_AND_CLANG},
+        {
+            "flags": ["-flto=thin"],
+            "compilers": CLANG_ONLY,
+        },  # Example of a compiler-specific flag
     ],
     "visibility": [
-        {"flags": [], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fvisibility=hidden"], "compilers": ["gcc", "clang"]},
+        {"flags": [], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fvisibility=hidden"], "compilers": GCC_AND_CLANG},
     ],
     "sanitizer": [
-        {"flags": [], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fsanitize=address"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fsanitize=thread"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fsanitize=undefined"], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fsanitize=vptr"], "compilers": ["gcc", "clang"]},  # C++ specific
+        {"flags": [], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fsanitize=address"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fsanitize=thread"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fsanitize=undefined"], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fsanitize=vptr"], "compilers": GCC_AND_CLANG},  # C++ specific
     ],
     "misc_options": [
-        {"flags": [], "compilers": ["gcc", "clang"]},
-        {"flags": ["-fno-common"], "compilers": ["gcc", "clang"]},
+        {"flags": [], "compilers": GCC_AND_CLANG},
+        {"flags": ["-fno-common"], "compilers": GCC_AND_CLANG},
         {
             "flags": ["-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections"],
-            "compilers": ["gcc", "clang"],
+            "compilers": GCC_AND_CLANG,
         },
         # Disabling RTTI removes typeinfo and some vtable-related symbols.
-        {"flags": ["-fno-rtti"], "compilers": ["gcc", "clang"]},
+        {"flags": ["-fno-rtti"], "compilers": GCC_AND_CLANG},
         # Stack protectors add symbols like __stack_chk_fail.
-        {"flags": ["-fstack-protector-strong"], "compilers": ["gcc", "clang"]},
+        {"flags": ["-fstack-protector-strong"], "compilers": GCC_AND_CLANG},
     ],
 }
 
@@ -88,7 +97,7 @@ class ConfigGeneratorApp:
         self.lib_src_entry.insert(0, "auxi.cpp")
         self.lib_src_entry.grid(row=1, column=1, sticky="ew")
 
-        src_frame.grid_columnconfigure(1, weight=1)  # Make entry fields expand
+        src_frame.grid_columnconfigure(1, weight=1)
 
         # --- Axes Selection ---
         tk.Label(main_frame, text="Select Configuration Axes to Include:").pack(
@@ -96,9 +105,7 @@ class ConfigGeneratorApp:
         )
 
         for axis_name in MASTER_CONFIG_SPACE:
-            if (
-                axis_name == "compiler"
-            ):  # The compiler axis is mandatory and not selectable
+            if axis_name == "compiler":
                 continue
 
             self.vars[axis_name] = tk.BooleanVar(value=True)
@@ -113,11 +120,10 @@ class ConfigGeneratorApp:
         generate_button.pack(pady=(20, 5))
 
     def generate_json(self):
-        # Start with the source file configuration
         selected_config_space = {
             "main_src": self.main_src_entry.get(),
             "lib_src": self.lib_src_entry.get(),
-            "compiler": MASTER_CONFIG_SPACE["compiler"],  # Always include compiler
+            "compiler": MASTER_CONFIG_SPACE["compiler"],
         }
 
         for axis_name, var in self.vars.items():
