@@ -4,14 +4,14 @@ import json
 
 # --- Define Compiler Applicability Vectors ---
 # This makes the configuration table below easier to read and maintain.
-GCC_ONLY = ["gcc"]
-CLANG_ONLY = ["clang"]
-GCC_AND_CLANG = ["gcc", "clang"]
+GCC_ONLY = ["g++"]
+CLANG_ONLY = ["clang++"]
+GCC_AND_CLANG = ["g++", "clang++"]
 
 # This is the complete master configuration with all axes.
 # It now uses the variables above for better readability.
 MASTER_CONFIG_SPACE = {
-    "compiler": ["gcc", "clang"],
+    "compiler": ["g++", "clang++"],
     "optimization_level": [
         {"flags": ["-O0"], "compilers": GCC_AND_CLANG},
         {"flags": ["-O2"], "compilers": GCC_AND_CLANG},
