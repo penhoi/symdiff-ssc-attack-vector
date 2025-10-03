@@ -12,7 +12,6 @@ int SYM_g_initialized_global;
 int SYM_g_uninitialized_global;
 
 // KEPT: const globals have internal linkage in C++, so no linker error.
-// This creates an interesting test case where the same name exists in both files.
 const char *SYM_g_const_string = "Hello from auxi.cpp!";
 
 // KEPT: static globals have internal linkage. Each file gets its own copy.
@@ -23,10 +22,7 @@ static int SYM_g_internal_static = 200;
 // ============================================================================
 
 // KEPT: inline functions can be defined identically in multiple files.
-inline int SYM_inline_function()
-{
-    return 5;
-}
+inline int SYM_inline_function() { return 5; }
 
 // KEPT: static functions have internal linkage.
 static void SYM_internal_static_function()
@@ -35,51 +31,52 @@ static void SYM_internal_static_function()
 }
 
 // KEPT & MODIFIED: Redefining a weak symbol is allowed. The linker will choose one.
-// This is a prime test case for your tool.
 __attribute__((weak)) void SYM_weak_function()
 {
     std::cout << "Library's (weak) implementation of SYM_weak_function." << std::endl;
-}
-
-// KEPT: Hidden symbols are not exported, so no conflict will occur.
-__attribute__((visibility("hidden"))) void SYM_hidden_function()
-{
-    std::cout << "This is the hidden_function from auxi.cpp." << std::endl;
 }
 
 // ============================================================================
 // 3. Classes and Virtual Functions
 // ============================================================================
 
-// KEPT: Class definitions can be repeated as long as they are identical.
+// KEPT: Class definitions can exist in multiple translation units.
 class SYM_Base
 {
 public:
-    SYM_Base() { std::cout << "Base constructor." << std::endl; }
-    virtual ~SYM_Base() { std::cout << "Base destructor." << std::endl; }
-    virtual void SYM_speak() { std::cout << "Base speaks." << std::endl; }
-    void SYM_non_virtual_method() { std::cout << "Base non-virtual method." << std::endl; }
+    SYM_Base() {}
+    virtual ~SYM_Base() {}
+    virtual void SYM_speak()
+    {
+        std::cout << "Base speaks (from auxi)." << std::endl;
+    }
+    void SYM_non_virtual_method()
+    {
+        std::cout << "Base non-virtual method (from auxi)." << std::endl;
+    }
 };
 
 class SYM_Derived : public SYM_Base
 {
 public:
-    static int SYM_s_counter; // Declaration
+    // MODIFIED: 'extern' to link to the definition in main.cpp
+    static int SYM_s_counter;
+
     SYM_Derived() { SYM_s_counter++; }
     ~SYM_Derived() { SYM_s_counter--; }
-    void SYM_speak() override { std::cout << "Derived speaks." << std::endl; }
+    void SYM_speak() override
+    {
+        std::cout << "Derived speaks (from auxi)." << std::endl;
+    }
 };
-
-// MODIFIED: The static member definition is in main.cpp. This is just a declaration.
-int SYM_Derived::SYM_s_counter;
+int SYM_Derived::SYM_s_counter = 88;
 
 // ============================================================================
-// 4. Templates
+// 4. Templates (Functions and Classes)
 // ============================================================================
-
-// KEPT: Template definitions can be repeated.
 namespace SYM_MyTemplates
 {
+    // KEPT: Template definitions can exist in multiple TUs.
     template <typename T>
     T SYM_add(T a, T b) { return a + b; }
 
@@ -93,39 +90,36 @@ namespace SYM_MyTemplates
     private:
         std::vector<T> items;
     };
-
     template <typename T>
     void SYM_Container<T>::SYM_add_item(T item) { items.push_back(item); }
-
     template <typename T>
     int SYM_Container<T>::SYM_get_size() { return items.size(); }
 }
 
-// REMOVED: Explicit template instantiations would cause "multiple definition" errors.
-// The library will implicitly instantiate templates as needed in SYM_run_auxi_code.
-
 // ============================================================================
 // Library Entry Point
-// This function is called from main.cpp to execute the library's code.
 // ============================================================================
 __attribute__((visibility("default"))) void SYM_run_auxi_code()
 {
     std::cout << "\n--- Running code from auxi.cpp library ---" << std::endl;
 
-    // Use the globals (some local, some from main.cpp)
+    // Use globals (some local, some from main.cpp)
     std::cout << "Accessed global from main.cpp: " << SYM_g_initialized_global << std::endl;
-    SYM_g_uninitialized_global = 2024; // This will modify the variable in main.cpp
-    std::cout << "Library's own const string: " << SYM_g_const_string << std::endl;
-    std::cout << "Library's own static global: " << SYM_g_internal_static << std::endl;
+    SYM_g_uninitialized_global = 2024; // Modify the variable in main.cpp
 
-    SYM_internal_static_function(); // Call this file's static function
-    SYM_weak_function();            // Call the weak function (linker will decide which one to use)
+    // NEW: Instantiate a class polymorphically to force vtable emission in libauxi.so
+    std::cout << "Creating polymorphic object in library: ";
+    SYM_Base *b_lib = new SYM_Derived();
+    b_lib->SYM_speak(); // This virtual call requires the vtable.
+    delete b_lib;
+
+    // Call the weak function (linker will decide which one to use)
+    std::cout << "Calling weak function from auxi: ";
+    SYM_weak_function();
 
     // Implicitly instantiate templates
     SYM_MyTemplates::SYM_Container<double> double_container;
     double_container.SYM_add_item(3.14);
     std::cout << "Double container (in auxi) size: " << double_container.SYM_get_size() << std::endl;
-
-    std::cout << "--- Finished code from auxi.cpp library ---\n"
-              << std::endl;
+    std::cout << "--- Finished code from auxi.cpp ---" << std::endl;
 }

@@ -15,7 +15,7 @@ static int SYM_g_internal_static = 100;
 // 2. Functions with Different Linkages (prefixed with SYM_)
 // ============================================================================
 
-extern "C" void SYM_c_style_function()
+void SYM_c_style_function()
 {
     std::cout << "C-style function called." << std::endl;
 }
@@ -81,8 +81,10 @@ public:
     }
 };
 
-int SYM_Derived::SYM_s_counter = 0;
+int SYM_Derived::SYM_s_counter = 33;
 
+// NEW: A global instance to force vtable/RTTI emission in main.o
+SYM_Derived g_SYM_derived_instance_main;
 // ============================================================================
 // 4. Templates (Functions and Classes) (prefixed with SYM_)
 // ============================================================================
@@ -140,6 +142,11 @@ int main()
     // Use prefixed functions
     SYM_c_style_function();
     SYM_simple_cpp_function(10);
+
+    // NEW: Use the global object to ensure it's not optimized away.
+    std::cout << "Using global object from main: ";
+    g_SYM_derived_instance_main.SYM_speak();
+	
     SYM_internal_static_function();
     SYM_weak_function();
     SYM_hidden_function();
