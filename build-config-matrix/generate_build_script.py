@@ -7,13 +7,20 @@ import argparse
 # --- Constants ---
 CONFIG_FILENAME = "config_space.json"
 OUTPUT_SCRIPT_BASENAME = "build_all.sh"
+GROUPS_FILENAME = "groups.json"  # New output file
 
 
-def generate_build_script(
-    main_src, lib_src, config_space, library_exists, output_script_path, source_dir
+def generate_build_outputs(
+    main_src,
+    lib_src,
+    config_space,
+    library_exists,
+    output_script_path,
+    groups_output_path,
+    source_dir,
 ):
     """
-    Generates a full build script from the provided configuration.
+    Generates a build script and a JSON file grouping the configurations.
     """
     all_commands = [
         "#!/bin/bash",
@@ -24,10 +31,11 @@ def generate_build_script(
         "",
     ]
 
+    groups = {}  # Dictionary to hold the groups
     config_id = 0
     compilers_to_test = config_space.get("compiler", [])
 
-    print("Generating build configurations from pre-filtered config_space...")
+    print("Generating build configurations and grouping them...")
 
     # --- Main Orchestration Loop ---
     for compiler in compilers_to_test:
@@ -47,30 +55,55 @@ def generate_build_script(
 
         for combo in itertools.product(*param_values):
             config_id += 1
-            commands = generate_commands_for_config(
+            commands, config_info = generate_commands_for_config(
                 config_id, compiler, param_names, combo, main_src, lib_src
             )
-            all_commands.extend(commands)
 
-    # --- Write the final script ---
+            if commands and config_info:
+                all_commands.extend(commands)
+
+                # --- Grouping Logic ---
+                source_group = "with_lib" if library_exists else "standalone"
+                link_mode_name = config_info["link_mode"]
+
+                # Sanitize the visibility flags to create a clean key
+                visibility_flags = config_info.get("visibility", "default")
+                visibility_key = (
+                    visibility_flags.replace("=", "_").replace("-", "")
+                    if visibility_flags
+                    else "default"
+                )
+
+                group_key = f"{source_group}_{link_mode_name}_{visibility_key}"
+
+                # Add the detailed configuration info to the correct group
+                groups.setdefault(group_key, []).append(config_info)
+
+    # --- Write the build script ---
     try:
         with open(output_script_path, "w", encoding="utf-8") as f:
             f.write("\n".join(all_commands))
-
         os.chmod(output_script_path, 0o755)
-
-        print(f"\nSuccessfully generated {config_id} valid configurations.")
+        print(f"\nSuccessfully generated {config_id} configurations.")
         print(f"Build script saved to '{os.path.abspath(output_script_path)}'")
-
     except IOError as e:
-        print(f"\nError writing script: {e}")
+        print(f"\nError writing build script: {e}")
+
+    # --- Write the groups JSON file ---
+    try:
+        with open(groups_output_path, "w") as f:
+            json.dump(groups, f, indent=4)
+        print(f"Build groups saved to '{os.path.abspath(groups_output_path)}'")
+    except IOError as e:
+        print(f"\nError writing groups file: {e}")
 
 
 def generate_commands_for_config(cid, compiler, param_names, combo, main_src, lib_src):
     """
-    Translates a single, pre-validated configuration into a list of shell commands.
+    Translates a single configuration into commands and detailed info.
+    Returns (None, None) if the configuration is invalid.
     """
-    config_details = {"compiler": compiler}
+    config_details = {"config_id": cid, "compiler": compiler}
     all_flags = []
     for i, option_dict in enumerate(combo):
         axis_name = param_names[i]
@@ -80,17 +113,31 @@ def generate_commands_for_config(cid, compiler, param_names, combo, main_src, li
         all_flags.extend(option_dict.get("flags", []))
 
     flags_str = " ".join(all_flags)
+    config_details["full_flags"] = flags_str
 
     link_mode = config_details.get("link_mode")
     build_method = config_details.get("build_method")
-
-    # --- Command Generation ---
     build_dir = f"build/config_{cid}"
 
-    comment_header = f"# --- Config {cid}: "
-    comment_header += " / ".join(f"{k}='{v}'" for k, v in config_details.items())
-    comment_header += " ---"
+    # Determine the primary binary path for this config
+    primary_binary = None
+    if link_mode == "shared":
+        primary_binary = f"{build_dir}/libauxi.so"
+    elif link_mode in ["executable", "executable_with_lib"]:
+        primary_binary = f"{build_dir}/main"
 
+    if not primary_binary:
+        return None, None
+
+    config_details["binary_path"] = primary_binary
+
+    comment_header = (
+        f"# --- Config {cid}: "
+        + " / ".join(
+            f"{k}='{v}'" for k, v in config_details.items() if k != "config_id"
+        )
+        + " ---"
+    )
     commands = [
         "",
         comment_header,
@@ -101,28 +148,19 @@ def generate_commands_for_config(cid, compiler, param_names, combo, main_src, li
     needs_lib = link_mode in ["shared", "executable_with_lib"]
     needs_exe = link_mode in ["executable", "executable_with_lib"]
 
-    # --- FIX: Ensure -fPIC is used for library compilation ---
     lib_compile_flags_str = flags_str
-    if needs_lib:
-        # Check if a position-independence flag is already part of the config
-        has_pic_flag = any(flag in ["-fPIC", "-fPIE"] for flag in all_flags)
-        if not has_pic_flag:
-            # If not, create a specific flag string for library compilation that includes -fPIC
-            lib_compile_flags_str = flags_str + " -fPIC"
-    # --- END FIX ---
+    if needs_lib and not any(flag in ["-fPIC", "-fPIE"] for flag in all_flags):
+        lib_compile_flags_str += " -fPIC"
 
     if needs_lib:
         if build_method == "separated":
-            # Use the PIC-aware flags for compiling the library object file
             commands.append(
                 f"{compiler} $SOURCE_DIR/{lib_src} -c -o {build_dir}/auxi.o {lib_compile_flags_str}"
             )
-            # Use the original flags for the final linking step
             commands.append(
                 f"{compiler} {build_dir}/auxi.o -shared -o {build_dir}/libauxi.so {flags_str}"
             )
-        else:  # combined
-            # Use the PIC-aware flags for the one-step library build
+        else:
             commands.append(
                 f"{compiler} $SOURCE_DIR/{lib_src} -shared -o {build_dir}/libauxi.so {lib_compile_flags_str}"
             )
@@ -131,62 +169,48 @@ def generate_commands_for_config(cid, compiler, param_names, combo, main_src, li
         linker_flags = flags_str
         if link_mode == "executable_with_lib":
             linker_flags += f" -L{build_dir} -lauxi -Wl,-rpath,'$ORIGIN'"
-
         if build_method == "separated":
-            # Executable compilation doesn't strictly need -fPIC, use original flags
             commands.append(
                 f"{compiler} $SOURCE_DIR/{main_src} -c -o {build_dir}/main.o {flags_str}"
             )
             commands.append(
                 f"{compiler} {build_dir}/main.o -o {build_dir}/main {linker_flags}"
             )
-        else:  # combined
+        else:
             commands.append(
                 f"{compiler} $SOURCE_DIR/{main_src} -o {build_dir}/main {linker_flags}"
             )
 
-    return commands
+    return commands, config_details
 
 
 if __name__ == "__main__":
-    # --- Argument Parsing ---
     parser = argparse.ArgumentParser(
-        description="Generate a build script based on a JSON configuration."
+        description="Generate a build script and group manifest."
     )
     parser.add_argument(
-        "-t",
-        "--target-dir",
-        default=".",
-        help="The directory to save the generated build script. Defaults to the current directory.",
+        "-t", "--target-dir", default=".", help="Directory to save the generated files."
     )
     parser.add_argument(
         "-s",
         "--source-dir",
         default=None,
-        help="The directory where source files are located. If not provided, it defaults to the value of --target-dir.",
+        help="Directory where source files are located. Defaults to --target-dir.",
     )
     args = parser.parse_args()
     target_dir = args.target_dir
+    source_dir = args.source_dir if args.source_dir is not None else target_dir
 
-    # If source_dir was not specified, make it the same as target_dir.
-    if args.source_dir is None:
-        source_dir = target_dir
-    else:
-        source_dir = args.source_dir
-
-    # --- Load Configuration ---
+    script_dir = os.path.dirname(os.path.realpath(__file__))
+    config_path = os.path.join(script_dir, CONFIG_FILENAME)
     try:
-        # Look for config_space.json in the same directory as the script
-        script_dir = os.path.dirname(os.path.realpath(__file__))
-        config_path = os.path.join(script_dir, CONFIG_FILENAME)
         with open(config_path, "r", encoding="utf-8") as f:
             full_config = json.load(f)
     except FileNotFoundError:
-        print(f"Error: Configuration file '{config_path}' not found.")
-        print("Please run 'create_config_space_gui.py' first to generate it.")
-        sys.exit(1)
-    except json.JSONDecodeError as e:
-        print(f"Error: Could not parse '{config_path}'. Details: {e}")
+        print(
+            f"Error: '{config_path}' not found. Please run GUI generator first.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     main_src = full_config.pop("main_src", None)
@@ -194,43 +218,45 @@ if __name__ == "__main__":
     config_space = full_config
 
     if not main_src:
-        print(f"Error: 'main_src' not found in '{CONFIG_FILENAME}'.")
+        print(f"Error: 'main_src' not found in '{CONFIG_FILENAME}'.", file=sys.stderr)
         sys.exit(1)
 
-    # --- Dynamic Behavior based on file existence (FIXED) ---
-    # Construct the full path to the library source file for an accurate check.
     library_path = os.path.join(source_dir, lib_src) if lib_src else ""
     library_exists = bool(library_path and os.path.exists(library_path))
 
     all_link_modes = config_space.get("link_mode", [])
-
     if library_exists:
         print(
-            f"NOTE: Library source '{library_path}' found. Forcing link_mode to 'shared' and 'executable_with_lib'."
+            f"NOTE: Library source '{library_path}' found. Forcing link modes that use the library."
         )
         config_space["link_mode"] = [
-            mode
-            for mode in all_link_modes
-            if mode["name"] in ["shared", "executable_with_lib"]
+            m for m in all_link_modes if m["name"] in ["shared", "executable_with_lib"]
         ]
     else:
         print(
-            f"NOTE: Library source '{library_path}' not found. Forcing link_mode to 'executable'."
+            f"NOTE: Library source not found. Forcing link mode to standalone 'executable'."
         )
         config_space["link_mode"] = [
-            mode for mode in all_link_modes if mode["name"] == "executable"
+            m for m in all_link_modes if m["name"] == "executable"
         ]
 
     if not config_space.get("link_mode"):
         print(
-            "Error: After filtering, no valid 'link_mode' options remain for the current file structure."
+            "Error: No valid 'link_mode' options remain for the current file structure.",
+            file=sys.stderr,
         )
         sys.exit(1)
 
-    # --- Prepare for script generation ---
     os.makedirs(target_dir, exist_ok=True)
     output_script_path = os.path.join(target_dir, OUTPUT_SCRIPT_BASENAME)
+    groups_output_path = os.path.join(target_dir, GROUPS_FILENAME)
 
-    generate_build_script(
-        main_src, lib_src, config_space, library_exists, output_script_path, source_dir
+    generate_build_outputs(
+        main_src,
+        lib_src,
+        config_space,
+        library_exists,
+        output_script_path,
+        groups_output_path,
+        source_dir,
     )
