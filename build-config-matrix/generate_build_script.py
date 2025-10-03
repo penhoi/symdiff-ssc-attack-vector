@@ -101,17 +101,30 @@ def generate_commands_for_config(cid, compiler, param_names, combo, main_src, li
     needs_lib = link_mode in ["shared", "executable_with_lib"]
     needs_exe = link_mode in ["executable", "executable_with_lib"]
 
+    # --- FIX: Ensure -fPIC is used for library compilation ---
+    lib_compile_flags_str = flags_str
+    if needs_lib:
+        # Check if a position-independence flag is already part of the config
+        has_pic_flag = any(flag in ["-fPIC", "-fPIE"] for flag in all_flags)
+        if not has_pic_flag:
+            # If not, create a specific flag string for library compilation that includes -fPIC
+            lib_compile_flags_str = flags_str + " -fPIC"
+    # --- END FIX ---
+
     if needs_lib:
         if build_method == "separated":
+            # Use the PIC-aware flags for compiling the library object file
             commands.append(
-                f"{compiler} $SOURCE_DIR/{lib_src} -c -o {build_dir}/auxi.o {flags_str}"
+                f"{compiler} $SOURCE_DIR/{lib_src} -c -o {build_dir}/auxi.o {lib_compile_flags_str}"
             )
+            # Use the original flags for the final linking step
             commands.append(
                 f"{compiler} {build_dir}/auxi.o -shared -o {build_dir}/libauxi.so {flags_str}"
             )
         else:  # combined
+            # Use the PIC-aware flags for the one-step library build
             commands.append(
-                f"{compiler} $SOURCE_DIR/{lib_src} -shared -o {build_dir}/libauxi.so {flags_str}"
+                f"{compiler} $SOURCE_DIR/{lib_src} -shared -o {build_dir}/libauxi.so {lib_compile_flags_str}"
             )
 
     if needs_exe:
@@ -120,6 +133,7 @@ def generate_commands_for_config(cid, compiler, param_names, combo, main_src, li
             linker_flags += f" -L{build_dir} -lauxi -Wl,-rpath,'$ORIGIN'"
 
         if build_method == "separated":
+            # Executable compilation doesn't strictly need -fPIC, use original flags
             commands.append(
                 f"{compiler} $SOURCE_DIR/{main_src} -c -o {build_dir}/main.o {flags_str}"
             )
