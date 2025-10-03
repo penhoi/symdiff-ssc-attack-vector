@@ -122,6 +122,8 @@ def generate_makefile_target(cid, compiler, param_names, combo, main_src, lib_sr
     link_mode = config_details.get("link_mode")
     build_method = config_details.get("build_method")
 
+    # --- CONTEXT-AWARE FLAG CONSTRUCTION (THE FIX) ---
+    # Separate flags for different stages
     base_flags = [
         flag
         for axis, flags in axis_flags.items()
@@ -129,11 +131,14 @@ def generate_makefile_target(cid, compiler, param_names, combo, main_src, lib_sr
         for flag in flags
     ]
     pi_flags = axis_flags.get("position_independence", [])
-    link_mode_flags = axis_flags.get("link_mode", [])
 
+    # 1. Flags for compiling LIBRARY object files (MUST use -fPIC)
     lib_compile_flags = base_flags + ["-fPIC"]
+
+    # 2. Flags for compiling EXECUTABLE object files (use PI flags from config)
     exe_compile_flags = base_flags + pi_flags
 
+    # --- Command Generation ---
     build_dir = f"build/config_{cid}"
     config_details["binary_path"] = (
         f"{build_dir}/libauxi.so" if link_mode == "shared" else f"{build_dir}/main"
@@ -152,16 +157,18 @@ def generate_makefile_target(cid, compiler, param_names, combo, main_src, lib_sr
     needs_exe = link_mode in ["executable", "executable_with_lib"]
 
     if needs_lib:
-        lib_link_flags = " ".join(base_flags + link_mode_flags)
+        # Flags for linking a .so file must always include -shared
+        lib_so_link_flags = " ".join(base_flags + ["-shared"])
         if build_method == "separated":
             recipe.append(
                 f"\t{compiler} $(SOURCE_DIR)/{lib_src} -c -o {build_dir}/auxi.o {' '.join(lib_compile_flags)}"
             )
             recipe.append(
-                f"\t{compiler} {build_dir}/auxi.o -o {build_dir}/libauxi.so {lib_link_flags}"
+                f"\t{compiler} {build_dir}/auxi.o -o {build_dir}/libauxi.so {lib_so_link_flags}"
             )
-        else:
-            combined_lib_flags = " ".join(lib_compile_flags + link_mode_flags)
+        else:  # combined
+            # Combined build needs compile flags (-fPIC) and link flags (-shared)
+            combined_lib_flags = " ".join(lib_compile_flags + ["-shared"])
             recipe.append(
                 f"\t{compiler} $(SOURCE_DIR)/{lib_src} -o {build_dir}/libauxi.so {combined_lib_flags}"
             )
