@@ -61,7 +61,7 @@ MASTER_CONFIG_SPACE = {
             "compilers": GCC_AND_CLANG,
         },
         # Disabling RTTI removes typeinfo and some vtable-related symbols.
-        {"flags": ["-fno-rtti"], "compilers": GCC_AND_CLANG},
+        #{"flags": ["-fno-rtti"], "compilers": GCC_AND_CLANG},
         # Stack protectors add symbols like __stack_chk_fail.
         {"flags": ["-fstack-protector-strong"], "compilers": GCC_AND_CLANG},
     ],
