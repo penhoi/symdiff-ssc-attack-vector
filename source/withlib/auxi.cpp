@@ -22,10 +22,6 @@ static int SYM_g_internal_static = 200;
 // 2. Functions with Different Linkages
 // ============================================================================
 
-// MODIFIED: Declared as a function prototype (extern by default).
-// The definition is in main.cpp.
-void SYM_simple_cpp_function(int a);
-
 // KEPT: inline functions can be defined identically in multiple files.
 inline int SYM_inline_function()
 {
@@ -122,8 +118,6 @@ __attribute__((visibility("default"))) void SYM_run_auxi_code()
     std::cout << "Library's own const string: " << SYM_g_const_string << std::endl;
     std::cout << "Library's own static global: " << SYM_g_internal_static << std::endl;
 
-    // Use functions
-    SYM_simple_cpp_function(99);    // Call function defined in main.cpp
     SYM_internal_static_function(); // Call this file's static function
     SYM_weak_function();            // Call the weak function (linker will decide which one to use)
 
