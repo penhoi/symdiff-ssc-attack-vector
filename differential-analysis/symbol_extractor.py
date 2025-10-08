@@ -143,11 +143,9 @@ def process_binary(
 
     # 1. Insert the configuration into the database and get its ID
     try:
+        sql_cmd = """INSERT INTO configurations (name, compiler, optimization_level, link_mode, misc_options, binary_path) VALUES (?, ?, ?, ?, ?, ?)"""
         cursor.execute(
-            """
-        INSERT INTO configurations (name, compiler, optimization_level, link_mode, misc_options, binary_path)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """,
+            sql_cmd,
             (
                 config.get("name"),
                 config.get("compiler"),
@@ -159,7 +157,7 @@ def process_binary(
         )
         config_id = cursor.lastrowid
     except sqlite3.IntegrityError:
-        print(f"  - Config '{config['name']}' already in database. Re-fetching ID.")
+        print(f"Config '{config['name']}' already in database. Re-fetching ID.")
         cursor.execute(
             "SELECT id FROM configurations WHERE name = ?", (config.get("name"),)
         )
@@ -235,7 +233,7 @@ def main():
         process_binary(config, conn, cursor, project_root)
 
     conn.close()
-    print("\All tasks completed. Database is saved at 'symbols.db'.")
+    print("All tasks completed. Database is saved at 'symbols.db'.")
 
 
 if __name__ == "__main__":
