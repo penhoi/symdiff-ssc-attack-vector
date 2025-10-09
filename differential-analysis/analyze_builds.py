@@ -1,242 +1,187 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
-"""
-Parses a Makefile to find build configurations and their binaries.
-Extracts symbols prefixed with "SYM_" from each binary using 'nm'
-and stores the results in an SQLite database.
-Handles configurations that produce multiple binaries (e.g., an executable and a library).
-"""
-
-import argparse
-import os
-import re
 import sqlite3
-import subprocess
-import sys
-from typing import List, Dict, Any, Tuple
+import json
+import hashlib
+import os
+from collections import defaultdict
+import argparse
 
 
-# --- Database Setup ---
-def setup_database(db_path: str) -> Tuple[sqlite3.Connection, sqlite3.Cursor]:
+def get_signatures(db_cursor, config_id):
     """
-    Initializes the SQLite database and creates tables if they don't exist.
+    Calculates a full signature (name + attribute) and a name-only signature
+    for the symbol table of a given configuration ID.
     """
-    print(f"Connecting to database at: {db_path}")
-    conn = sqlite3.connect(db_path)
-    cursor = conn.cursor()
-
-    # To ensure a fresh start, uncomment the following lines
-    # cursor.execute("DROP TABLE IF EXISTS symbols")
-    # cursor.execute("DROP TABLE IF EXISTS configurations")
-
-    cursor.execute(
-        """
-    CREATE TABLE IF NOT EXISTS configurations (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL UNIQUE,
-        compiler TEXT,
-        optimization_level TEXT,
-        link_mode TEXT,
-        misc_options TEXT,
-        binary_path TEXT NOT NULL
+    db_cursor.execute(
+        "SELECT name, attribute FROM symbols WHERE config_id =? ORDER BY name",
+        (config_id,),
     )
-    """
-    )
+    symbols = db_cursor.fetchall()
 
-    cursor.execute(
-        """
-    CREATE TABLE IF NOT EXISTS symbols (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        config_id INTEGER,
-        name TEXT NOT NULL,
-        attribute TEXT NOT NULL,
-        source_binary TEXT NOT NULL,
-        FOREIGN KEY (config_id) REFERENCES configurations (id)
-    )
-    """
-    )
+    if not symbols:
+        return None, None
 
-    conn.commit()
-    print("Database tables are ready.")
-    return conn, cursor
+    # Create a canonical string representation for the full symbol table
+    full_signature_str = "".join([f"{name}{attr}" for name, attr in symbols])
+    full_signature = hashlib.sha256(full_signature_str.encode()).hexdigest()
+
+    # Create a canonical string for just the symbol names
+    name_only_signature_str = "".join([name for name, attr in symbols])
+    name_only_signature = hashlib.sha256(name_only_signature_str.encode()).hexdigest()
+
+    return full_signature, name_only_signature
 
 
-# --- Makefile and Binary Processing ---
-def parse_makefile(makefile_path: str) -> List[Dict[str, Any]]:
-    """
-    Parses the Makefile to extract build configurations and their options.
-    """
-    if not os.path.exists(makefile_path):
-        print(f"Error: Makefile not found at '{makefile_path}'", file=sys.stderr)
-        sys.exit(1)
-
-    print(f"\nParsing Makefile: {makefile_path}...")
-    configurations = []
-
-    with open(makefile_path, "r", encoding="utf-8") as f:
-        lines = [line.strip() for line in f.readlines()]
-
-    for i, line in enumerate(lines):
-        if line.startswith(".PHONY:"):
-            # Extract the configuration name (e.g., 'config_1')
-            config_name_match = re.search(r"\.PHONY: (config_\d+)", line)
-            if not config_name_match or i + 1 >= len(lines):
-                continue
-            config_name = config_name_match.group(1)
-            options_line = lines[i + 1]
-
-            if options_line.startswith("#"):
-                config_data = {"name": config_name}
-                options = re.findall(r"(\w+)='([^']*)'", options_line)
-                for key, value in options:
-                    config_data[key] = value
-
-                if "binary_path" in config_data:
-                    configurations.append(config_data)
-
-    print(f"Found {len(configurations)} build configurations.")
-    return configurations
-
-
-def _extract_and_store_for_one_binary(
-    binary_full_path: str, config_id: int, conn: sqlite3.Connection
-):
-    """
-    Helper function to extract symbols from a single binary file and store them.
-    """
-    if not os.path.exists(binary_full_path):
-        print(f"Warning: Binary not found at '{binary_full_path}'. Skipping.")
-        return
-
-    binary_name = os.path.basename(binary_full_path)
-    print(f"  -> Analyzing symbols in: {binary_name}")
-
-    try:
-        command = ["nm", "--dynamic", "--defined-only", binary_full_path]
-        result = subprocess.run(command, capture_output=True, text=True, check=True)
-    except (subprocess.CalledProcessError, FileNotFoundError) as e:
-        print(f"Error running 'nm' on '{binary_full_path}': {e}", file=sys.stderr)
-        return
-
-    symbols_to_add = []
-    symbol_pattern = re.compile(r"^\S*\s+([A-Za-z])\s+(.*SYM_.*)$")
-
-    for line in result.stdout.splitlines():
-        match = symbol_pattern.match(line.strip())
-        if match:
-            attribute, name = match.groups()
-            symbols_to_add.append((config_id, name, attribute, binary_name))
-
-    if symbols_to_add:
-        cursor = conn.cursor()
-        cursor.executemany(
-            "INSERT INTO symbols (config_id, name, attribute, source_binary) VALUES (?, ?, ?, ?)",
-            symbols_to_add,
-        )
-        conn.commit()
-        print(f"     Stored {len(symbols_to_add)} symbols from {binary_name}.")
-    else:
-        print(f"     No 'SYM_' symbols found in {binary_name}.")
-
-
-def process_configuration(
-    config: Dict[str, Any],
-    conn: sqlite3.Connection,
-    cursor: sqlite3.Cursor,
-    project_root: str,
-):
-    """
-    Processes a build configuration, finds all associated binaries, and stores their symbols.
-    """
-    print(
-        f"\nProcessing Config: {config['name']} (link_mode: {config.get('link_mode', 'N/A')})"
-    )
-
-    # 1. Insert configuration into the database and get its ID
-    try:
-        cursor.execute(
-            """
-        INSERT OR IGNORE INTO configurations (name, compiler, optimization_level, link_mode, misc_options, binary_path)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """,
-            (
-                config.get("name"),
-                config.get("compiler"),
-                config.get("optimization_level"),
-                config.get("link_mode"),
-                config.get("misc_options"),
-                config.get("binary_path"),
-            ),
-        )
-        config_id = cursor.lastrowid
-        if config_id == 0:  # Entry might exist from a previous run
-            cursor.execute(
-                "SELECT id FROM configurations WHERE name = ?", (config.get("name"),)
-            )
-            result = cursor.fetchone()
-            if result:
-                config_id = result[0]
-        conn.commit()
-    except sqlite3.Error as e:
-        print(f"Database error for config '{config['name']}': {e}", file=sys.stderr)
-        return
-
-    # 2. Determine the list of binaries to process for this configuration
-    binaries_to_process = []
-    main_binary_rel_path = config.get("binary_path")
-
-    if main_binary_rel_path:
-        main_binary_full_path = os.path.join(project_root, main_binary_rel_path)
-        binaries_to_process.append(main_binary_full_path)
-
-        # **NEW**: Check for the special 'executable_with_lib' case
-        if config.get("link_mode") == "executable_with_lib":
-            binary_dir = os.path.dirname(main_binary_full_path)
-            lib_path = os.path.join(binary_dir, "libauxi.so")
-            binaries_to_process.append(lib_path)
-
-    # 3. Process each binary found
-    for path in binaries_to_process:
-        _extract_and_store_for_one_binary(path, config_id, conn)
-
-
-# --- Main Execution ---
 def main():
     parser = argparse.ArgumentParser(
-        description="Extracts symbols from binaries defined in a Makefile."
+        description="Analyze SymDiff build artifacts from a SQLite database."
     )
     parser.add_argument(
-        "-p",
-        "--project_path",
-        type=str,
-        help="The root path of the project containing the Makefile and build folders. Defaults to the current directory.",
+        "db_path", help="Path to the SQLite database file (e.g., symbols.db)."
     )
     args = parser.parse_args()
-    # Show help if no project_path provided
-    if args.project_path is None:
-        parser.print_help()
+
+    if not os.path.exists(args.db_path):
+        print(f"Error: Database file not found at '{args.db_path}'")
         return
 
-    project_root = os.path.abspath(args.project_path)
-    makefile_path = os.path.join(project_root, "Makefile")
-    db_path = os.path.join(project_root, "symbols.db")
+    print(f"Connecting to database: {args.db_path}")
+    conn = sqlite3.connect(args.db_path)
+    conn.row_factory = sqlite3.Row
+    cursor = conn.cursor()
 
-    print(f"Project Root: {project_root}")
+    # --- Phase 1: Grouping and Signature Generation ---
+    print("Phase 1: Loading configurations and calculating symbol table signatures...")
 
-    conn, cursor = setup_database(db_path)
-    configurations = parse_makefile(makefile_path)
-
-    if not configurations:
-        print("No configurations found in the Makefile. Exiting.", file=sys.stderr)
-        conn.close()
+    # 1. Initial Partitioning based on the new schema
+    primary_groups = defaultdict(list)
+    try:
+        cursor.execute(
+            "SELECT id, name, compiler, optimization_level, link_mode, misc_options, binary_path FROM configurations"
+        )
+        all_configs = cursor.fetchall()
+    except sqlite3.OperationalError as e:
+        print(
+            f"Error querying database. Please check if the schema matches. Details: {e}"
+        )
         return
 
-    for config in configurations:
-        process_configuration(config, conn, cursor, project_root)
+    for config in all_configs:
+        # Group by compiler and link_mode (e.g., 'g++_executable', 'clang++_shared')
+        group_key = f"{config['compiler']}_{config['link_mode']}"
+        primary_groups[group_key].append(dict(config))
+
+    # 2. Signature Calculation
+    config_details = {}
+    for config in all_configs:
+        config_id = config["id"]
+        full_sig, name_only_sig = get_signatures(cursor, config_id)
+
+        # Fetch symbols for later use in discrepancy analysis
+        cursor.execute(
+            "SELECT name, attribute FROM symbols WHERE config_id =?", (config_id,)
+        )
+        symbols = {name: attr for name, attr in cursor.fetchall()}
+
+        config_details[config_id] = {
+            "full_signature": full_sig,
+            "name_only_signature": name_only_sig,
+            "options": f"opt: '{config['optimization_level']}', misc: '{config['misc_options']}'",
+            "symbols": symbols,
+        }
+
+    print(f"Processed {len(all_configs)} configurations.")
+
+    # --- Phase 2: Analysis and Reporting ---
+    print("\nPhase 2: Analyzing for equivalences and discrepancies...")
+
+    # 1. Identify Equivalent Configurations
+    equivalent_results = defaultdict(lambda: defaultdict(list))
+    for group_key, configs in primary_groups.items():
+        signature_to_configs = defaultdict(list)
+        for config in configs:
+            config_id = config["id"]
+            full_sig = config_details[config_id]["full_signature"]
+            if full_sig:
+                signature_to_configs[full_sig].append(config_id)
+
+        for sig, config_ids in signature_to_configs.items():
+            # Use a set to store unique option strings
+            options_set = {config_details[cid]["options"] for cid in config_ids}
+            equivalent_results[group_key][sig].extend(list(options_set))
+
+    # 2. Identify Attribute Discrepancies
+    discrepancy_results = defaultdict(list)
+    for group_key, configs in primary_groups.items():
+        name_only_groups = defaultdict(list)
+        for config in configs:
+            config_id = config["id"]
+            name_only_sig = config_details[config_id]["name_only_signature"]
+            if name_only_sig:
+                name_only_groups[name_only_sig].append(config_id)
+
+        for name_only_sig, config_ids in name_only_groups.items():
+            # Check if this group has more than one unique full signature
+            unique_full_sigs = {
+                config_details[cid]["full_signature"] for cid in config_ids
+            }
+            if len(unique_full_sigs) > 1:
+                # This is a group with attribute discrepancies.
+                # We compare every pair to be thorough.
+                for i in range(len(config_ids)):
+                    for j in range(i + 1, len(config_ids)):
+                        ref_config_id = config_ids[i]
+                        other_config_id = config_ids[j]
+
+                        # Only report if the full signatures are different
+                        if (
+                            config_details[ref_config_id]["full_signature"]
+                            == config_details[other_config_id]["full_signature"]
+                        ):
+                            continue
+
+                        ref_symbols = config_details[ref_config_id]["symbols"]
+                        other_symbols = config_details[other_config_id]["symbols"]
+
+                        differing_symbols = []
+                        for symbol_name, ref_attr in ref_symbols.items():
+                            other_attr = other_symbols.get(symbol_name)
+                            if other_attr and ref_attr != other_attr:
+                                differing_symbols.append(
+                                    {
+                                        "symbol": symbol_name,
+                                        "attr_1": ref_attr,
+                                        "attr_2": other_attr,
+                                    }
+                                )
+
+                        if differing_symbols:
+                            discrepancy_results[group_key].append(
+                                {
+                                    "comparison": {
+                                        "config_1": config_details[ref_config_id][
+                                            "options"
+                                        ],
+                                        "config_2": config_details[other_config_id][
+                                            "options"
+                                        ],
+                                    },
+                                    "differing_symbols": differing_symbols,
+                                }
+                            )
+
+    # --- Output Generation ---
+    print("Writing results to JSON files...")
+
+    with open("equivalent_configurations.json", "w") as f:
+        json.dump(equivalent_results, f, indent=4)
+    print(" -> equivalent_configurations.json has been created.")
+
+    with open("attribute_discrepancies.json", "w") as f:
+        json.dump(discrepancy_results, f, indent=4)
+    print(" -> attribute_discrepancies.json has been created.")
 
     conn.close()
-    print("All tasks completed.")
+    print("\nAnalysis complete.")
 
 
 if __name__ == "__main__":
