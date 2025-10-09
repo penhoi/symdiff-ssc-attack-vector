@@ -1,204 +1,242 @@
-import subprocess
-import json
-import os
-import sys
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+Parses a Makefile to find build configurations and their binaries.
+Extracts symbols prefixed with "SYM_" from each binary using 'nm'
+and stores the results in an SQLite database.
+Handles configurations that produce multiple binaries (e.g., an executable and a library).
+"""
+
 import argparse
-from collections import defaultdict
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+from typing import List, Dict, Any, Tuple
 
 
-def extract_symbols(binary_path):
+# --- Database Setup ---
+def setup_database(db_path: str) -> Tuple[sqlite3.Connection, sqlite3.Cursor]:
     """
-    Runs `nm` on a binary and extracts all defined, dynamic symbols that contain
-    'SYM_' in their name (to account for C++ name mangling).
-    Returns a dictionary of {symbol_name: symbol_type}.
+    Initializes the SQLite database and creates tables if they don't exist.
     """
-    symbols = {}
-    if not os.path.exists(binary_path):
-        return {"error": "Binary not found"}
+    print(f"Connecting to database at: {db_path}")
+    conn = sqlite3.connect(db_path)
+    cursor = conn.cursor()
+
+    # To ensure a fresh start, uncomment the following lines
+    # cursor.execute("DROP TABLE IF EXISTS symbols")
+    # cursor.execute("DROP TABLE IF EXISTS configurations")
+
+    cursor.execute(
+        """
+    CREATE TABLE IF NOT EXISTS configurations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL UNIQUE,
+        compiler TEXT,
+        optimization_level TEXT,
+        link_mode TEXT,
+        misc_options TEXT,
+        binary_path TEXT NOT NULL
+    )
+    """
+    )
+
+    cursor.execute(
+        """
+    CREATE TABLE IF NOT EXISTS symbols (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        config_id INTEGER,
+        name TEXT NOT NULL,
+        attribute TEXT NOT NULL,
+        source_binary TEXT NOT NULL,
+        FOREIGN KEY (config_id) REFERENCES configurations (id)
+    )
+    """
+    )
+
+    conn.commit()
+    print("Database tables are ready.")
+    return conn, cursor
+
+
+# --- Makefile and Binary Processing ---
+def parse_makefile(makefile_path: str) -> List[Dict[str, Any]]:
+    """
+    Parses the Makefile to extract build configurations and their options.
+    """
+    if not os.path.exists(makefile_path):
+        print(f"Error: Makefile not found at '{makefile_path}'", file=sys.stderr)
+        sys.exit(1)
+
+    print(f"\nParsing Makefile: {makefile_path}...")
+    configurations = []
+
+    with open(makefile_path, "r", encoding="utf-8") as f:
+        lines = [line.strip() for line in f.readlines()]
+
+    for i, line in enumerate(lines):
+        if line.startswith(".PHONY:"):
+            # Extract the configuration name (e.g., 'config_1')
+            config_name_match = re.search(r"\.PHONY: (config_\d+)", line)
+            if not config_name_match or i + 1 >= len(lines):
+                continue
+            config_name = config_name_match.group(1)
+            options_line = lines[i + 1]
+
+            if options_line.startswith("#"):
+                config_data = {"name": config_name}
+                options = re.findall(r"(\w+)='([^']*)'", options_line)
+                for key, value in options:
+                    config_data[key] = value
+
+                if "binary_path" in config_data:
+                    configurations.append(config_data)
+
+    print(f"Found {len(configurations)} build configurations.")
+    return configurations
+
+
+def _extract_and_store_for_one_binary(
+    binary_full_path: str, config_id: int, conn: sqlite3.Connection
+):
+    """
+    Helper function to extract symbols from a single binary file and store them.
+    """
+    if not os.path.exists(binary_full_path):
+        print(f"Warning: Binary not found at '{binary_full_path}'. Skipping.")
+        return
+
+    binary_name = os.path.basename(binary_full_path)
+    print(f"  -> Analyzing symbols in: {binary_name}")
 
     try:
-        # Use --dynamic to look at symbols in the dynamic segment, which are
-        # what matter for external visibility and linking.
-        # Use --defined-only to ignore undefined symbol references.
-        cmd = ["nm", "--dynamic", "--defined-only", binary_path]
-        result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        command = ["nm", "--dynamic", "--defined-only", binary_full_path]
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        print(f"Error running 'nm' on '{binary_full_path}': {e}", file=sys.stderr)
+        return
 
-        for line in result.stdout.strip().split("\n"):
-            parts = line.split()
-            if len(parts) == 3:
-                addr, sym_type, sym_name = parts
-                # --- THE FIX ---
-                # Check if 'SYM_' is a substring to catch mangled names.
-                if "SYM_" in sym_name:
-                    symbols[sym_name] = sym_type
+    symbols_to_add = []
+    symbol_pattern = re.compile(r"^\S*\s+([A-Za-z])\s+(.*SYM_.*)$")
 
-    except subprocess.CalledProcessError as e:
-        return {"error": f"nm failed: {e.stderr.strip()}"}
-    except FileNotFoundError:
-        return {"error": "'nm' command not found. Please ensure it is in your PATH."}
+    for line in result.stdout.splitlines():
+        match = symbol_pattern.match(line.strip())
+        if match:
+            attribute, name = match.groups()
+            symbols_to_add.append((config_id, name, attribute, binary_name))
 
-    return symbols
-
-
-def analyze_group(group_name, configs):
-    """
-    Analyzes all binaries within a group and generates a report section.
-    """
-    report_lines = [f"## Group Analysis: `{group_name}`", ""]
-
-    # 1. Extract symbols for every configuration in the group
-    group_data = {}
-    all_symbol_names = set()
-
-    for config in configs:
-        config_id = config["config_id"]
-        binary_path = config["binary_path"]
-
-        symbols = extract_symbols(binary_path)
-        group_data[config_id] = {"config": config, "symbols": symbols}
-        if "error" not in symbols:
-            all_symbol_names.update(symbols.keys())
-
-    if not all_symbol_names:
-        report_lines.append(
-            "No symbols containing 'SYM_' found or all binaries failed to produce symbols in this group."
+    if symbols_to_add:
+        cursor = conn.cursor()
+        cursor.executemany(
+            "INSERT INTO symbols (config_id, name, attribute, source_binary) VALUES (?, ?, ?, ?)",
+            symbols_to_add,
         )
-        return "\n".join(report_lines), 0
-
-    # 2. Analyze each symbol across all configurations
-    divergence_count = 0
-    for sym_name in sorted(list(all_symbol_names)):
-        statuses = {}
-        for cid, data in group_data.items():
-            if "error" in data["symbols"]:
-                statuses[cid] = f"Error ({data['symbols']['error']})"
-            elif sym_name in data["symbols"]:
-                statuses[cid] = data["symbols"][sym_name]
-            else:
-                statuses[cid] = "Missing"
-
-        # Check for consistency
-        unique_statuses = set(statuses.values())
-        if len(unique_statuses) == 1:
-            report_lines.append(
-                f"- **`{sym_name}`**: <span style='color:green'>CONSISTENT</span> (Type: `{list(unique_statuses)[0]}`)"
-            )
-        else:
-            divergence_count += 1
-            report_lines.append(
-                f"- **`{sym_name}`**: <span style='color:red'>**DIVERGENCE DETECTED**</span>"
-            )
-
-            # Build detailed table for the divergence
-            report_lines.append(
-                "\n  | Config ID | Compiler | Optimization | Other Flags | Status (Symbol Type) |"
-            )
-            report_lines.append("  |---|---|---|---|---|")
-            for cid, status in statuses.items():
-                conf = group_data[cid]["config"]
-                other_flags = (
-                    " ".join(
-                        [
-                            conf.get("lto_mode", ""),
-                            conf.get("sanitizer", ""),
-                            conf.get("misc_options", ""),
-                        ]
-                    )
-                    .replace("default", "")
-                    .strip()
-                )
-
-                status_str = f"`{status}`"
-                if status == "Missing":
-                    status_str = "**Missing**"
-
-                report_lines.append(
-                    f"  | {cid} | `{conf['compiler']}` | `{conf['optimization_level']}` | `{other_flags}` | {status_str} |"
-                )
-            report_lines.append("")
-
-    # 3. Write Group Summary
-    report_lines.append("\n---")
-    if divergence_count == 0:
-        report_lines.append(
-            f"**Group Summary**: All {len(all_symbol_names)} symbols are consistent across all {len(configs)} configurations in this group."
-        )
+        conn.commit()
+        print(f"     Stored {len(symbols_to_add)} symbols from {binary_name}.")
     else:
-        report_lines.append(
-            f"**Group Summary**: Found <span style='color:red'>**{divergence_count} symbol(s)**</span> with divergent visibility in this group."
+        print(f"     No 'SYM_' symbols found in {binary_name}.")
+
+
+def process_configuration(
+    config: Dict[str, Any],
+    conn: sqlite3.Connection,
+    cursor: sqlite3.Cursor,
+    project_root: str,
+):
+    """
+    Processes a build configuration, finds all associated binaries, and stores their symbols.
+    """
+    print(
+        f"\nProcessing Config: {config['name']} (link_mode: {config.get('link_mode', 'N/A')})"
+    )
+
+    # 1. Insert configuration into the database and get its ID
+    try:
+        cursor.execute(
+            """
+        INSERT OR IGNORE INTO configurations (name, compiler, optimization_level, link_mode, misc_options, binary_path)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+            (
+                config.get("name"),
+                config.get("compiler"),
+                config.get("optimization_level"),
+                config.get("link_mode"),
+                config.get("misc_options"),
+                config.get("binary_path"),
+            ),
         )
+        config_id = cursor.lastrowid
+        if config_id == 0:  # Entry might exist from a previous run
+            cursor.execute(
+                "SELECT id FROM configurations WHERE name = ?", (config.get("name"),)
+            )
+            result = cursor.fetchone()
+            if result:
+                config_id = result[0]
+        conn.commit()
+    except sqlite3.Error as e:
+        print(f"Database error for config '{config['name']}': {e}", file=sys.stderr)
+        return
 
-    report_lines.append("\n\n")
-    return "\n".join(report_lines), divergence_count
+    # 2. Determine the list of binaries to process for this configuration
+    binaries_to_process = []
+    main_binary_rel_path = config.get("binary_path")
+
+    if main_binary_rel_path:
+        main_binary_full_path = os.path.join(project_root, main_binary_rel_path)
+        binaries_to_process.append(main_binary_full_path)
+
+        # **NEW**: Check for the special 'executable_with_lib' case
+        if config.get("link_mode") == "executable_with_lib":
+            binary_dir = os.path.dirname(main_binary_full_path)
+            lib_path = os.path.join(binary_dir, "libauxi.so")
+            binaries_to_process.append(lib_path)
+
+    # 3. Process each binary found
+    for path in binaries_to_process:
+        _extract_and_store_for_one_binary(path, config_id, conn)
 
 
+# --- Main Execution ---
 def main():
     parser = argparse.ArgumentParser(
-        description="Analyze symbol visibility divergence across build configurations."
+        description="Extracts symbols from binaries defined in a Makefile."
     )
     parser.add_argument(
-        "build_dir", help="The root build directory (e.g., 'onlymain/' or 'withlib/')."
-    )
-    parser.add_argument(
-        "--groups-file",
-        default="groups.json",
-        help="Path to the JSON file defining the build groups.",
-    )
-    parser.add_argument(
-        "--output-file",
-        default="divergence_report.md",
-        help="Path to save the final Markdown report.",
+        "-p",
+        "--project_path",
+        type=str,
+        help="The root path of the project containing the Makefile and build folders. Defaults to the current directory.",
     )
     args = parser.parse_args()
+    # Show help if no project_path provided
+    if args.project_path is None:
+        parser.print_help()
+        return
 
-    groups_path = os.path.join(args.build_dir, args.groups_file)
-    if not os.path.exists(groups_path):
-        sys.exit(f"Error: Groups file not found at '{groups_path}'")
+    project_root = os.path.abspath(args.project_path)
+    makefile_path = os.path.join(project_root, "Makefile")
+    db_path = os.path.join(project_root, "symbols.db")
 
-    with open(groups_path, "r", encoding="utf-8") as f:
-        groups = json.load(f)
+    print(f"Project Root: {project_root}")
 
-    full_report = [
-        "# Symbol Visibility Divergence Report",
-        f"Analysis based on `{len(groups)}` groups defined in `{groups_path}`.",
-        "",
-    ]
-    total_divergences = 0
+    conn, cursor = setup_database(db_path)
+    configurations = parse_makefile(makefile_path)
 
-    # Change CWD to the build directory so binary paths in groups.json resolve correctly
-    os.chdir(args.build_dir)
+    if not configurations:
+        print("No configurations found in the Makefile. Exiting.", file=sys.stderr)
+        conn.close()
+        return
 
-    for group_name, configs in groups.items():
-        report_section, div_count = analyze_group(group_name, configs)
-        total_divergences += div_count
-        full_report.append(report_section)
+    for config in configurations:
+        process_configuration(config, conn, cursor, project_root)
 
-    # Add a final summary to the top of the report
-    summary = [
-        "---",
-        "## Overall Summary",
-    ]
-    if total_divergences == 0:
-        summary.append(
-            "<p style='color:green; font-weight:bold;'>✅ SUCCESS: No symbol visibility divergences were found across any group.</p>"
-        )
-    else:
-        summary.append(
-            f"<p style='color:red; font-weight:bold;'>❌ DIVERGENCE: Found a total of {total_divergences} symbol inconsistencies across all groups.</p>"
-        )
-    summary.append("")
-
-    full_report.insert(2, "\n".join(summary))
-
-    try:
-        # Go back to original directory to write the report
-        original_dir = os.path.dirname(os.path.abspath(args.build_dir))
-        report_path = os.path.join(original_dir, args.output_file)
-        with open(report_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(full_report))
-        print(f"\nAnalysis complete. Report saved to '{os.path.abspath(report_path)}'")
-    except IOError as e:
-        print(f"\nError writing report file: {e}")
+    conn.close()
+    print("All tasks completed.")
 
 
 if __name__ == "__main__":
