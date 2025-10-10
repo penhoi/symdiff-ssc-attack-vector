@@ -38,6 +38,10 @@ def setup_database(db_path: str) -> Tuple[sqlite3.Connection, sqlite3.Cursor]:
         compiler TEXT,
         optimization_level TEXT,
         link_mode TEXT,
+        build_method TEXT,
+        lto_mode TEXT,
+        visibility TEXT,
+        sanitizer TEXT,
         misc_options TEXT,
         binary_path TEXT NOT NULL
     )
@@ -157,14 +161,22 @@ def process_configuration(
     try:
         cursor.execute(
             """
-        INSERT OR IGNORE INTO configurations (name, compiler, optimization_level, link_mode, misc_options, binary_path)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT OR IGNORE INTO configurations (
+            name, compiler, optimization_level, link_mode, 
+            build_method, lto_mode, visibility, sanitizer, 
+            misc_options, binary_path
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
             (
                 config.get("name"),
                 config.get("compiler"),
                 config.get("optimization_level"),
                 config.get("link_mode"),
+                config.get("build_method"),
+                config.get("lto_mode"),
+                config.get("visibility"),
+                config.get("sanitizer"),
                 config.get("misc_options"),
                 config.get("binary_path"),
             ),
