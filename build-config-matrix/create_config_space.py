@@ -29,11 +29,6 @@ MASTER_CONFIG_SPACE = {
         {"name": "shared", "flags": ["-shared"], "compilers": GCC_AND_CLANG},
         {"name": "executable_with_lib", "flags": [], "compilers": GCC_AND_CLANG},
     ],
-    "position_independence": [
-        {"flags": [], "compilers": GCC_AND_CLANG},
-        {"flags": ["-fPIE"], "compilers": GCC_AND_CLANG},
-        {"flags": ["-fPIC"], "compilers": GCC_AND_CLANG},
-    ],
     "lto_mode": [
         {"flags": [], "compilers": GCC_AND_CLANG},
         {"flags": ["-flto"], "compilers": GCC_AND_CLANG},
@@ -61,7 +56,7 @@ MASTER_CONFIG_SPACE = {
             "compilers": GCC_AND_CLANG,
         },
         # Disabling RTTI removes typeinfo and some vtable-related symbols.
-        #{"flags": ["-fno-rtti"], "compilers": GCC_AND_CLANG},
+        # {"flags": ["-fno-rtti"], "compilers": GCC_AND_CLANG},
         # Stack protectors add symbols like __stack_chk_fail.
         {"flags": ["-fstack-protector-strong"], "compilers": GCC_AND_CLANG},
     ],
@@ -131,7 +126,7 @@ class ConfigGeneratorApp:
                 selected_config_space[axis_name] = MASTER_CONFIG_SPACE[axis_name]
 
         try:
-            with open("config_space.json", "w") as f:
+            with open("config_space.json", "w", encoding="utf-8") as f:
                 json.dump(selected_config_space, f, indent=4)
 
             messagebox.showinfo(
