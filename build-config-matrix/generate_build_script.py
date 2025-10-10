@@ -122,21 +122,15 @@ def generate_makefile_target(cid, compiler, param_names, combo, main_src, lib_sr
     link_mode = config_details.get("link_mode")
     build_method = config_details.get("build_method")
 
-    # --- CONTEXT-AWARE FLAG CONSTRUCTION (THE FIX) ---
+    # --- CONTEXT-AWARE FLAG CONSTRUCTION ---
     # Separate flags for different stages
-    base_flags = [
-        flag
-        for axis, flags in axis_flags.items()
-        if axis not in ["link_mode", "position_independence"]
-        for flag in flags
-    ]
-    pi_flags = axis_flags.get("position_independence", [])
+    base_flags = [flag for axis, flags in axis_flags.items() for flag in flags]
 
     # 1. Flags for compiling LIBRARY object files (MUST use -fPIC)
     lib_compile_flags = base_flags + ["-fPIC"]
 
-    # 2. Flags for compiling EXECUTABLE object files (use PI flags from config)
-    exe_compile_flags = base_flags + pi_flags
+    # 2. Flags for compiling EXECUTABLE object files (use base flags)
+    exe_compile_flags = base_flags
 
     # --- Command Generation ---
     build_dir = f"build/config_{cid}"
@@ -174,7 +168,7 @@ def generate_makefile_target(cid, compiler, param_names, combo, main_src, lib_sr
             )
 
     if needs_exe:
-        exe_link_flags_list = base_flags + pi_flags
+        exe_link_flags_list = base_flags
         if link_mode == "executable_with_lib":
             exe_link_flags_list.extend(
                 [f"-L{build_dir}", "-lauxi", "-Wl,-rpath,'$$ORIGIN'"]
