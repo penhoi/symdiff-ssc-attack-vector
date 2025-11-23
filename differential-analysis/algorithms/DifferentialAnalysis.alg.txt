@@ -1,0 +1,44 @@
+Algorithm: Differential Analysis of Build Configurations
+Objective: To analyze a database of build artifacts to identify (1) equivalence classes of compiler options that produce identical dynamic symbol tables, and (2) specific instances where symbol attributes diverge between otherwise similar builds.
+
+Input: An SQLite database containing configurations and symbols tables with the specified schema.
+
+Output:
+
+equivalent_configurations.json: A report grouping compiler options that result in identical dynamic symbol tables.
+
+attribute_discrepancies.json: A report detailing symbol attribute mismatches between builds that share the same set of symbol names.
+
+Phase 1: Grouping and Signature Generation
+Initial Partitioning:
+
+Query the configurations table to partition all build records into primary groups. Each group is uniquely defined by the combination of compiler and the base name of the binary_path (e.g., "main" or "libauxi.so").
+
+Symbol Table Signature Calculation:
+
+For each configuration within these primary groups, generate a canonical signature of its dynamic symbol table. This is achieved by:
+a. Retrieving all associated symbols from the symbols table.
+b. Creating a list of (name, attribute) tuples for each symbol.
+c. Sorting this list alphabetically by symbol name.
+d. Computing a hash (e.g., SHA-256) of the sorted list. This hash is the unique signature of the symbol table.
+
+Phase 2: Analysis and Reporting
+Identify Equivalent Configurations:
+
+Within each primary group, further group the configurations by their calculated symbol table signatures. All configurations sharing the same signature are considered to produce identical dynamic symbol tables.
+
+For each signature group, consolidate the optimization_level and misc_options from all member configurations.
+
+Generate equivalent_configurations.json, mapping each unique symbol table signature to the set of compiler options that produced it.
+
+Identify Attribute Discrepancies:
+
+To find subtle differences, create a secondary, "name-only" signature for each symbol table by hashing a sorted list of just the symbol names (ignoring attributes).
+
+Group configurations by this "name-only" signature.
+
+Within each of these new groups, perform a detailed comparison. If two or more configurations share the same set of symbol names but have different full-table signatures (from Phase 1), it indicates an attribute mismatch.
+
+For each such case, identify the specific symbols where the attribute differs and record the details.
+
+Generate attribute_discrepancies.json to report these specific symbol attribute changes, linking them to the differing compiler options.
