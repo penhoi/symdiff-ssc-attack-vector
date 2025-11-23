@@ -1,0 +1,237 @@
+{
+    "main_src": "main.cpp",
+    "lib_src": "auxi.cpp",
+    "compiler": [
+        "g++",
+        "clang++"
+    ],
+    "optimization_level": [
+        {
+            "flags": [
+                "-O0"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-O2"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-O3"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-Os"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-Ofast"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-Og"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ],
+    "build_method": [
+        {
+            "name": "separated",
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "name": "combined",
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ],
+    "link_mode": [
+        {
+            "name": "executable",
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "name": "shared",
+            "flags": [
+                "-shared"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "name": "executable_with_lib",
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ],
+    "lto_mode": [
+        {
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-flto"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-flto=thin"
+            ],
+            "compilers": [
+                "clang++"
+            ]
+        }
+    ],
+    "visibility": [
+        {
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fvisibility=hidden"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ],
+    "sanitizer": [
+        {
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fsanitize=address"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fsanitize=thread"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fsanitize=undefined"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fsanitize=vptr"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ],
+    "misc_options": [
+        {
+            "flags": [],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fno-common"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-ffunction-sections",
+                "-fdata-sections",
+                "-Wl,--gc-sections"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        },
+        {
+            "flags": [
+                "-fstack-protector-strong"
+            ],
+            "compilers": [
+                "g++",
+                "clang++"
+            ]
+        }
+    ]
+}

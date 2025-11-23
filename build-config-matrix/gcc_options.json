@@ -1,0 +1,4904 @@
+{
+    "Other": [
+        {
+            "option": "--all-warnings",
+            "description": "Same as -Wall."
+        },
+        {
+            "option": "--ansi",
+            "description": "Same as -ansi."
+        },
+        {
+            "option": "--assert",
+            "description": "Same as -A."
+        },
+        {
+            "option": "--assert=",
+            "description": "Same as -A."
+        },
+        {
+            "option": "--comments",
+            "description": "Same as -C."
+        },
+        {
+            "option": "--comments-in-macros",
+            "description": "Same as -CC."
+        },
+        {
+            "option": "--completion=",
+            "description": "Provide bash completion for options starting with provided string."
+        },
+        {
+            "option": "--debug",
+            "description": "Same as -g."
+        },
+        {
+            "option": "--define-macro",
+            "description": "Same as -D."
+        },
+        {
+            "option": "--define-macro=",
+            "description": "Same as -D."
+        },
+        {
+            "option": "--dependencies",
+            "description": "Same as -M."
+        },
+        {
+            "option": "--dump",
+            "description": "Same as -d."
+        },
+        {
+            "option": "--dump=",
+            "description": "Same as -d."
+        },
+        {
+            "option": "--dumpbase",
+            "description": "Same as -dumpbase."
+        },
+        {
+            "option": "--dumpbase-ext",
+            "description": "Same as -dumpbase-ext."
+        },
+        {
+            "option": "--dumpdir",
+            "description": "Same as -dumpdir."
+        },
+        {
+            "option": "--extra-warnings",
+            "description": "Same as -Wextra."
+        },
+        {
+            "option": "--help",
+            "description": "Display this information."
+        },
+        {
+            "option": "--imacros",
+            "description": "Same as -imacros."
+        },
+        {
+            "option": "--imacros=",
+            "description": "Same as -imacros."
+        },
+        {
+            "option": "--include",
+            "description": "Same as -include."
+        },
+        {
+            "option": "--include-barrier",
+            "description": "Same as -I-."
+        },
+        {
+            "option": "--include-directory",
+            "description": "Same as -I."
+        },
+        {
+            "option": "--include-directory-after",
+            "description": "Same as -idirafter."
+        },
+        {
+            "option": "--include-directory-after=",
+            "description": "Same as -idirafter."
+        },
+        {
+            "option": "--include-directory=",
+            "description": "Same as -I."
+        },
+        {
+            "option": "--include-prefix",
+            "description": "Same as -iprefix."
+        },
+        {
+            "option": "--include-prefix=",
+            "description": "Same as -iprefix."
+        },
+        {
+            "option": "--include-with-prefix",
+            "description": "Same as -iwithprefix."
+        },
+        {
+            "option": "--include-with-prefix=",
+            "description": "Same as -iwithprefix."
+        },
+        {
+            "option": "--include=",
+            "description": "Same as -include."
+        },
+        {
+            "option": "--no-line-commands",
+            "description": "Same as -P."
+        },
+        {
+            "option": "--no-standard-includes",
+            "description": "Same as -nostdinc."
+        },
+        {
+            "option": "--no-warnings",
+            "description": "Same as -w."
+        },
+        {
+            "option": "--optimize",
+            "description": "Same as -O."
+        },
+        {
+            "option": "--output",
+            "description": "Same as -o."
+        },
+        {
+            "option": "--output-pch",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "--output=",
+            "description": "Same as -o."
+        },
+        {
+            "option": "--param=evrp-switch-limit=",
+            "description": "Maximum number of outgoing edges in a switch before EVRP will not process it."
+        },
+        {
+            "option": "--param=ggc-min-expand=",
+            "description": "Minimum heap expansion to trigger garbage collection, as a percentage of the total size of"
+        },
+        {
+            "option": "--param=ggc-min-heapsize=",
+            "description": "Minimum heap size before we start collecting garbage, in kilobytes."
+        },
+        {
+            "option": "--param=ipa-max-aa-steps=",
+            "description": "Maximum number of statements that will be visited by IPA formal parameter analysis based on"
+        },
+        {
+            "option": "--param=ipa-max-agg-items=",
+            "description": "Maximum number of aggregate content items for a parameter in jump functions and lattices."
+        },
+        {
+            "option": "--param=ira-max-loops-num=",
+            "description": "Max loops number for regional RA."
+        },
+        {
+            "option": "--param=l1-cache-size=",
+            "description": "The size of L1 cache."
+        },
+        {
+            "option": "--param=l2-cache-size=",
+            "description": "The size of L2 cache."
+        },
+        {
+            "option": "--param=large-stack-frame=",
+            "description": "The size of stack frame to be considered large."
+        },
+        {
+            "option": "--param=large-unit-insns=",
+            "description": "The size of translation unit to be considered large."
+        },
+        {
+            "option": "--param=lazy-modules=",
+            "description": "Maximum number of concurrently open C++ module files when lazy loading."
+        },
+        {
+            "option": "--param=lim-expensive=",
+            "description": "The minimum cost of an expensive expression in the loop invariant motion."
+        },
+        {
+            "option": "--param=lto-max-partition=",
+            "description": "Maximal size of a partition for LTO (in estimated instructions)."
+        },
+        {
+            "option": "--param=lto-min-partition=",
+            "description": "Minimal size of a partition for LTO (in estimated instructions)."
+        },
+        {
+            "option": "--param=max-cse-insns=",
+            "description": "The maximum instructions CSE process before flushing."
+        },
+        {
+            "option": "--param=max-gcse-memory=",
+            "description": "The maximum amount of memory to be allocated by GCSE, in kilobytes."
+        },
+        {
+            "option": "--param=max-hoist-depth=",
+            "description": "Maximum depth of search in the dominator tree for expressions to hoist."
+        },
+        {
+            "option": "--param=max-peel-branches=",
+            "description": "The maximum number of branches on the path through the peeled sequence."
+        },
+        {
+            "option": "--param=max-peel-times=",
+            "description": "The maximum number of peelings of a single loop."
+        },
+        {
+            "option": "--param=max-peeled-insns=",
+            "description": "The maximum number of insns of a peeled loop."
+        },
+        {
+            "option": "--param=max-unroll-times=",
+            "description": "The maximum number of unrollings of a single loop."
+        },
+        {
+            "option": "--param=max-vartrack-size=",
+            "description": "Max. size of var tracking hash tables."
+        },
+        {
+            "option": "--param=min-pagesize=",
+            "description": "Minimum page size for warning purposes."
+        },
+        {
+            "option": "--param=min-spec-prob=",
+            "description": "The minimum probability of reaching a source block for interblock speculative scheduling."
+        },
+        {
+            "option": "--param=modref-max-bases=",
+            "description": "Maximum number of bases stored in each modref tree."
+        },
+        {
+            "option": "--param=modref-max-refs=",
+            "description": "Maximum number of references stored in each modref base."
+        },
+        {
+            "option": "--param=modref-max-tests=",
+            "description": "Maximum number of tests performed by modref query."
+        },
+        {
+            "option": "--param=prefetch-latency=",
+            "description": "The number of insns executed before prefetch is completed."
+        },
+        {
+            "option": "--param=ranger-debug=",
+            "description": "--param=ranger-debug=[none|trace|gori|cache|tracegori|all] Specifies the output mode for"
+        },
+        {
+            "option": "--param=threader-debug=",
+            "description": "--param=threader-debug=[none|all] Enables verbose dumping of the threader solver."
+        },
+        {
+            "option": "--pedantic",
+            "description": "Same as -Wpedantic."
+        },
+        {
+            "option": "--pedantic-errors",
+            "description": "Same as -pedantic-errors."
+        },
+        {
+            "option": "--preprocess",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "--profile",
+            "description": "Same as -p."
+        },
+        {
+            "option": "--target-help",
+            "description": "Display target specific command line options (including assembler and linker options)."
+        },
+        {
+            "option": "--trace-includes",
+            "description": "Same as -H."
+        },
+        {
+            "option": "--traditional-cpp",
+            "description": "Same as -traditional-cpp."
+        },
+        {
+            "option": "--trigraphs",
+            "description": "Same as -trigraphs."
+        },
+        {
+            "option": "--undefine-macro",
+            "description": "Same as -U."
+        },
+        {
+            "option": "--undefine-macro=",
+            "description": "Same as -U."
+        },
+        {
+            "option": "--user-dependencies",
+            "description": "Same as -MM."
+        },
+        {
+            "option": "--verbose",
+            "description": "Same as -v."
+        },
+        {
+            "option": "--version",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "--write-dependencies",
+            "description": "Same as -MD."
+        },
+        {
+            "option": "--write-user-dependencies",
+            "description": "Same as -MMD."
+        },
+        {
+            "option": "-C",
+            "description": "Do not discard comments."
+        },
+        {
+            "option": "-CC",
+            "description": "Do not discard comments in macro expansions."
+        },
+        {
+            "option": "-H",
+            "description": "Print the name of header files as they are used."
+        },
+        {
+            "option": "-M",
+            "description": "Generate make dependencies."
+        },
+        {
+            "option": "-MD",
+            "description": "Generate make dependencies and compile."
+        },
+        {
+            "option": "-MG",
+            "description": "Treat missing header files as generated files."
+        },
+        {
+            "option": "-MM",
+            "description": "Like -M but ignore system header files."
+        },
+        {
+            "option": "-MMD",
+            "description": "Like -MD but ignore system header files."
+        },
+        {
+            "option": "-MP",
+            "description": "Generate phony targets for all headers."
+        },
+        {
+            "option": "-Mmodules",
+            "description": "Generate C++ Module dependency information."
+        },
+        {
+            "option": "-Mno-modules",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-P",
+            "description": "Do not generate #line directives."
+        },
+        {
+            "option": "-ansi",
+            "description": "A synonym for -std=c89 (for C) or -std=c++98 (for C++)."
+        },
+        {
+            "option": "-aux-info=",
+            "description": "Same as -aux-info."
+        },
+        {
+            "option": "-dumpbase-ext",
+            "description": "-dumpbase-ext .<ext>    Drop a trailing .<ext> from the dump basename to name auxiliary"
+        },
+        {
+            "option": "-nostdinc",
+            "description": "Do not search standard system include directories (those specified with -isystem will still"
+        },
+        {
+            "option": "-p",
+            "description": "Enable function profiling."
+        },
+        {
+            "option": "-pedantic",
+            "description": "Same as -Wpedantic."
+        },
+        {
+            "option": "-pedantic-errors",
+            "description": "Like -pedantic but issue them as errors."
+        },
+        {
+            "option": "-quiet",
+            "description": "Do not display functions compiled or elapsed time."
+        },
+        {
+            "option": "-remap",
+            "description": "Remap file names when including files."
+        },
+        {
+            "option": "-std=c11",
+            "description": "Conform to the ISO 2011 C standard."
+        },
+        {
+            "option": "-std=c17",
+            "description": "Conform to the ISO 2017 C standard (published in 2018)."
+        },
+        {
+            "option": "-std=c18",
+            "description": "Conform to the ISO 2017 C standard (published in 2018).  Same as -std=c17."
+        },
+        {
+            "option": "-std=c1x",
+            "description": "Deprecated in favor of -std=c11.  Same as -std=c11."
+        },
+        {
+            "option": "-std=c2x",
+            "description": "Conform to the ISO 202X C standard draft (experimental and incomplete support)."
+        },
+        {
+            "option": "-std=c89",
+            "description": "Conform to the ISO 1990 C standard.  Same as -std=c90."
+        },
+        {
+            "option": "-std=c90",
+            "description": "Conform to the ISO 1990 C standard."
+        },
+        {
+            "option": "-std=c99",
+            "description": "Conform to the ISO 1999 C standard."
+        },
+        {
+            "option": "-std=c9x",
+            "description": "Deprecated in favor of -std=c99.  Same as -std=c99."
+        },
+        {
+            "option": "-std=gnu11",
+            "description": "Conform to the ISO 2011 C standard with GNU extensions."
+        },
+        {
+            "option": "-std=gnu17",
+            "description": "Conform to the ISO 2017 C standard (published in 2018) with GNU extensions."
+        },
+        {
+            "option": "-std=gnu18",
+            "description": "Conform to the ISO 2017 C standard (published in 2018) with GNU extensions.  Same as"
+        },
+        {
+            "option": "-std=gnu1x",
+            "description": "Deprecated in favor of -std=gnu11.  Same as -std=gnu11."
+        },
+        {
+            "option": "-std=gnu2x",
+            "description": "Conform to the ISO 202X C standard draft with GNU extensions (experimental and incomplete"
+        },
+        {
+            "option": "-std=gnu89",
+            "description": "Conform to the ISO 1990 C standard with GNU extensions.  Same as -std=gnu90."
+        },
+        {
+            "option": "-std=gnu90",
+            "description": "Conform to the ISO 1990 C standard with GNU extensions."
+        },
+        {
+            "option": "-std=gnu99",
+            "description": "Conform to the ISO 1999 C standard with GNU extensions."
+        },
+        {
+            "option": "-std=gnu9x",
+            "description": "Deprecated in favor of -std=gnu99.  Same as -std=gnu99."
+        },
+        {
+            "option": "-traditional-cpp",
+            "description": "Enable traditional preprocessing."
+        },
+        {
+            "option": "-trigraphs",
+            "description": "Support ISO C trigraphs."
+        },
+        {
+            "option": "-undef",
+            "description": "Do not predefine system-specific and GCC-specific macros."
+        },
+        {
+            "option": "-v",
+            "description": "Enable verbose output."
+        },
+        {
+            "option": "-version",
+            "description": "Display the compiler's version."
+        },
+        {
+            "option": "-w",
+            "description": "Suppress warnings."
+        }
+    ],
+    "BuildStageControl": [
+        {
+            "option": "-E",
+            "description": "This option lacks documentation."
+        }
+    ],
+    "Warnings": [
+        {
+            "option": "-W",
+            "description": "This switch is deprecated; use -Wextra instead.  Same as -Wextra."
+        },
+        {
+            "option": "-WNSObject-attribute",
+            "description": "Warn if the NSObject attribute is applied to a non-typedef."
+        },
+        {
+            "option": "-Wabi",
+            "description": "Warn about things that will change when compiling with an ABI-compliant compiler."
+        },
+        {
+            "option": "-Wabi-tag",
+            "description": "Warn if a subobject has an abi_tag attribute that the complete object type does not have."
+        },
+        {
+            "option": "-Wabi=",
+            "description": "Warn about things that change between the current -fabi-version and the specified version."
+        },
+        {
+            "option": "-Wabsolute-value",
+            "description": "Warn on suspicious calls of standard functions computing absolute values."
+        },
+        {
+            "option": "-Waddress",
+            "description": "Warn about suspicious uses of memory addresses."
+        },
+        {
+            "option": "-Waddress-of-packed-member",
+            "description": "Warn when the address of packed member of struct or union is taken."
+        },
+        {
+            "option": "-Waggregate-return",
+            "description": "Warn about returning structures, unions or arrays."
+        },
+        {
+            "option": "-Waliasing",
+            "description": "Warn about possible aliasing of dummy arguments."
+        },
+        {
+            "option": "-Walign-commons",
+            "description": "Warn about alignment of COMMON blocks."
+        },
+        {
+            "option": "-Waligned-new",
+            "description": "Warn about 'new' of type with extended alignment without -faligned-new.  Same as -Waligned-"
+        },
+        {
+            "option": "-Wall",
+            "description": "Enable most warning messages."
+        },
+        {
+            "option": "-Walloc-zero",
+            "description": "Warn for calls to allocation functions that specify zero bytes."
+        },
+        {
+            "option": "-Walloca",
+            "description": "Warn on any use of alloca."
+        },
+        {
+            "option": "-Wampersand",
+            "description": "Warn about missing ampersand in continued character constants."
+        },
+        {
+            "option": "-Wanalyzer-allocation-size",
+            "description": "Warn about code paths in which a pointer to a buffer is assigned to an incompatible type."
+        },
+        {
+            "option": "-Wanalyzer-double-fclose",
+            "description": "Warn about code paths in which a stdio FILE can be closed more than once."
+        },
+        {
+            "option": "-Wanalyzer-double-free",
+            "description": "Warn about code paths in which a pointer can be freed more than once."
+        },
+        {
+            "option": "-Wanalyzer-fd-double-close",
+            "description": "Warn about code paths in which a file descriptor can be closed more than once."
+        },
+        {
+            "option": "-Wanalyzer-fd-leak",
+            "description": "Warn about code paths in which a file descriptor is not closed."
+        },
+        {
+            "option": "-Wanalyzer-file-leak",
+            "description": "Warn about code paths in which a stdio FILE is not closed."
+        },
+        {
+            "option": "-Wanalyzer-malloc-leak",
+            "description": "Warn about code paths in which a heap-allocated pointer leaks."
+        },
+        {
+            "option": "-Wanalyzer-null-argument",
+            "description": "Warn about code paths in which NULL is passed to a must-not-be-NULL function argument."
+        },
+        {
+            "option": "-Wanalyzer-out-of-bounds",
+            "description": "Warn about code paths in which a write or read to a buffer is out-of-bounds."
+        },
+        {
+            "option": "-Wanalyzer-tainted-divisor",
+            "description": "Warn about code paths in which an unsanitized value is used as a divisor."
+        },
+        {
+            "option": "-Wanalyzer-tainted-offset",
+            "description": "Warn about code paths in which an unsanitized value is used as a pointer offset."
+        },
+        {
+            "option": "-Wanalyzer-tainted-size",
+            "description": "Warn about code paths in which an unsanitized value is used as a size."
+        },
+        {
+            "option": "-Wanalyzer-too-complex",
+            "description": "Warn if the code is too complicated for the analyzer to fully explore."
+        },
+        {
+            "option": "-Wanalyzer-use-after-free",
+            "description": "Warn about code paths in which a freed value is used."
+        },
+        {
+            "option": "-Wanalyzer-va-list-leak",
+            "description": "Warn about code paths in which va_start or va_copy is used without a corresponding va_end."
+        },
+        {
+            "option": "-Wanalyzer-write-to-const",
+            "description": "Warn about code paths which attempt to write to a const object."
+        },
+        {
+            "option": "-Warith-conversion",
+            "description": "Warn if conversion of the result of arithmetic might change the value even though converting"
+        },
+        {
+            "option": "-Warray-bounds",
+            "description": "Same as -Warray-bounds=1 (or, in negated form, -Warray-bounds=0)."
+        },
+        {
+            "option": "-Warray-compare",
+            "description": "Warn about comparisons between two operands of array type."
+        },
+        {
+            "option": "-Warray-parameter",
+            "description": "Warn about mismatched declarations of array parameters and unsafe accesses to them.  Same as"
+        },
+        {
+            "option": "-Warray-temporaries",
+            "description": "Warn about creation of array temporaries."
+        },
+        {
+            "option": "-Wassign-intercept",
+            "description": "Warn whenever an Objective-C assignment is being intercepted by the garbage collector."
+        },
+        {
+            "option": "-Wattribute-alias",
+            "description": "Warn about type safety and similar errors and mismatches in declarations with alias"
+        },
+        {
+            "option": "-Wattribute-warning",
+            "description": "Warn about uses of __attribute__((warning)) declarations."
+        },
+        {
+            "option": "-Wattributes",
+            "description": "Warn about inappropriate attribute usage."
+        },
+        {
+            "option": "-Wattributes=",
+            "description": "Do not warn about specified attributes."
+        },
+        {
+            "option": "-Wbad-function-cast",
+            "description": "Warn about casting functions to incompatible types."
+        },
+        {
+            "option": "-Wbidi-chars",
+            "description": "Same as -Wbidi-chars=any (or, in negated form, -Wbidi-chars=none)."
+        },
+        {
+            "option": "-Wbidi-chars=",
+            "description": "-Wbidi-chars=[none|unpaired|any|ucn] Warn about UTF-8 bidirectional control characters."
+        },
+        {
+            "option": "-Wbool-compare",
+            "description": "Warn about boolean expression compared with an integer value different from true/false."
+        },
+        {
+            "option": "-Wbool-operation",
+            "description": "Warn about certain operations on boolean expressions."
+        },
+        {
+            "option": "-Wbuiltin-macro-redefined",
+            "description": "Warn when a built-in preprocessor macro is undefined or redefined."
+        },
+        {
+            "option": "-Wc-binding-type",
+            "description": "Warn if the type of a variable might be not interoperable with C."
+        },
+        {
+            "option": "-Wc11-c2x-compat",
+            "description": "Warn about features not present in ISO C11, but present in ISO C2X."
+        },
+        {
+            "option": "-Wc90-c99-compat",
+            "description": "Warn about features not present in ISO C90, but present in ISO C99."
+        },
+        {
+            "option": "-Wc99-c11-compat",
+            "description": "Warn about features not present in ISO C99, but present in ISO C11."
+        },
+        {
+            "option": "-Wcannot-profile",
+            "description": "Warn when profiling instrumentation was requested, but could not be applied to a certain"
+        },
+        {
+            "option": "-Wcast-align",
+            "description": "Warn about pointer casts which increase alignment."
+        },
+        {
+            "option": "-Wcast-align=strict",
+            "description": "Warn about pointer casts which increase alignment."
+        },
+        {
+            "option": "-Wcast-function-type",
+            "description": "Warn about casts between incompatible function types."
+        },
+        {
+            "option": "-Wcast-qual",
+            "description": "Warn about casts which discard qualifiers."
+        },
+        {
+            "option": "-Wcast-result",
+            "description": "Warn about casts that will produce a null result."
+        },
+        {
+            "option": "-Wcatch-value",
+            "description": "Warn about catch handlers of non-reference type.  Same as -Wcatch-value=."
+        },
+        {
+            "option": "-Wchanges-meaning",
+            "description": "Complain about a name being declared as a class member after a previous use of the same name."
+        },
+        {
+            "option": "-Wchar-subscripts",
+            "description": "Warn about subscripts whose type is \"char\"."
+        },
+        {
+            "option": "-Wcharacter-truncation",
+            "description": "Warn about truncated character expressions."
+        },
+        {
+            "option": "-Wchkp",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-Wclass-conversion",
+            "description": "Warn when a conversion function will never be called due to the type it converts to."
+        },
+        {
+            "option": "-Wclass-memaccess",
+            "description": "Warn for unsafe raw memory writes to objects of class types."
+        },
+        {
+            "option": "-Wclobbered",
+            "description": "Warn about variables that might be changed by \"longjmp\" or \"vfork\"."
+        },
+        {
+            "option": "-Wcomma-subscript",
+            "description": "Warn about uses of a comma operator within a subscripting expression."
+        },
+        {
+            "option": "-Wcomment",
+            "description": "Warn about possibly nested block comments, and C++ comments spanning more than one physical"
+        },
+        {
+            "option": "-Wcomments",
+            "description": "Synonym for -Wcomment.  Same as -Wcomment."
+        },
+        {
+            "option": "-Wcompare-reals",
+            "description": "Warn about equality comparisons involving REAL or COMPLEX expressions."
+        },
+        {
+            "option": "-Wcomplain-wrong-lang",
+            "description": "Complain when a command-line option is valid, but not applicable to the current front end."
+        },
+        {
+            "option": "-Wconditionally-supported",
+            "description": "Warn for conditionally-supported constructs."
+        },
+        {
+            "option": "-Wconversion",
+            "description": "Warn for implicit type conversions that may change a value."
+        },
+        {
+            "option": "-Wconversion-extra",
+            "description": "Warn about most implicit conversions."
+        },
+        {
+            "option": "-Wconversion-null",
+            "description": "Warn for converting NULL from/to a non-pointer type."
+        },
+        {
+            "option": "-Wcoverage-mismatch",
+            "description": "Warn in case profiles in -fprofile-use do not match."
+        },
+        {
+            "option": "-Wcpp",
+            "description": "Warn when a #warning directive is encountered."
+        },
+        {
+            "option": "-Wctad-maybe-unsupported",
+            "description": "Warn when performing class template argument deduction on a type with no deduction guides."
+        },
+        {
+            "option": "-Wctor-dtor-privacy",
+            "description": "Warn when all constructors and destructors are private."
+        },
+        {
+            "option": "-Wdangling-else",
+            "description": "Warn about dangling else."
+        },
+        {
+            "option": "-Wdangling-pointer",
+            "description": "Warn for uses of pointers to auto variables whose lifetime has ended.  Same as -Wdangling-"
+        },
+        {
+            "option": "-Wdangling-reference",
+            "description": "Warn when a reference is bound to a temporary whose lifetime has ended."
+        },
+        {
+            "option": "-Wdate-time",
+            "description": "Warn about __TIME__, __DATE__ and __TIMESTAMP__ usage."
+        },
+        {
+            "option": "-Wdelete-incomplete",
+            "description": "Warn when deleting a pointer to incomplete type."
+        },
+        {
+            "option": "-Wdelete-non-virtual-dtor",
+            "description": "Warn about deleting polymorphic objects with non-virtual destructors."
+        },
+        {
+            "option": "-Wdeprecated",
+            "description": "Warn if a deprecated compiler feature, class, method, or field is used."
+        },
+        {
+            "option": "-Wdeprecated-copy",
+            "description": "Mark implicitly-declared copy operations as deprecated if the class has a user-provided copy"
+        },
+        {
+            "option": "-Wdeprecated-copy-dtor",
+            "description": "Mark implicitly-declared copy operations as deprecated if the class has a user-provided copy"
+        },
+        {
+            "option": "-Wdeprecated-declarations",
+            "description": "Warn about uses of __attribute__((deprecated)) declarations."
+        },
+        {
+            "option": "-Wdesignated-init",
+            "description": "Warn about positional initialization of structs requiring designated initializers."
+        },
+        {
+            "option": "-Wdiscarded-qualifiers",
+            "description": "Warn if type qualifiers on pointers are discarded."
+        },
+        {
+            "option": "-Wdiv-by-zero",
+            "description": "Warn about compile-time integer division by zero."
+        },
+        {
+            "option": "-Wdo-subscript",
+            "description": "Warn about possibly incorrect subscripts in do loops."
+        },
+        {
+            "option": "-Wdouble-promotion",
+            "description": "Warn about implicit conversions from \"float\" to \"double\"."
+        },
+        {
+            "option": "-Wduplicate-decl-specifier",
+            "description": "Warn when a declaration has duplicate const, volatile, restrict or _Atomic specifier."
+        },
+        {
+            "option": "-Wduplicated-branches",
+            "description": "Warn about duplicated branches in if-else statements."
+        },
+        {
+            "option": "-Wduplicated-cond",
+            "description": "Warn about duplicated conditions in an if-else-if chain."
+        },
+        {
+            "option": "-Wempty-body",
+            "description": "Warn about an empty body in an if or else statement."
+        },
+        {
+            "option": "-Wendif-labels",
+            "description": "Warn about stray tokens after #else and #endif."
+        },
+        {
+            "option": "-Wenum-compare",
+            "description": "Warn about comparison of different enum types."
+        },
+        {
+            "option": "-Wenum-conversion",
+            "description": "Warn about implicit conversion of enum types."
+        },
+        {
+            "option": "-Wenum-int-mismatch",
+            "description": "Warn about enum/integer type mismatches."
+        },
+        {
+            "option": "-Werror",
+            "description": "Treat all warnings as errors."
+        },
+        {
+            "option": "-Werror=",
+            "description": "Treat specified warning as error."
+        },
+        {
+            "option": "-Wexceptions",
+            "description": "Warn when an exception handler is shadowed by another handler."
+        },
+        {
+            "option": "-Wexpansion-to-defined",
+            "description": "Warn if \"defined\" is used outside #if."
+        },
+        {
+            "option": "-Wextra",
+            "description": "Print extra (possibly unwanted) warnings."
+        },
+        {
+            "option": "-Wextra-semi",
+            "description": "Warn about semicolon after in-class function definition."
+        },
+        {
+            "option": "-Wfatal-errors",
+            "description": "Exit on the first error occurred."
+        },
+        {
+            "option": "-Wfloat-conversion",
+            "description": "Warn for implicit type conversions that cause loss of floating point precision."
+        },
+        {
+            "option": "-Wfloat-equal",
+            "description": "Warn if testing floating point numbers for equality."
+        },
+        {
+            "option": "-Wformat",
+            "description": "Warn about printf/scanf/strftime/strfmon format string anomalies.  Same as -Wformat=."
+        },
+        {
+            "option": "-Wformat-contains-nul",
+            "description": "Warn about format strings that contain NUL bytes."
+        },
+        {
+            "option": "-Wformat-diag",
+            "description": "Warn about GCC format strings with strings unsuitable for diagnostics."
+        },
+        {
+            "option": "-Wformat-extra-args",
+            "description": "Warn if passing too many arguments to a function for its format string."
+        },
+        {
+            "option": "-Wformat-nonliteral",
+            "description": "Warn about format strings that are not literals."
+        },
+        {
+            "option": "-Wformat-security",
+            "description": "Warn about possible security problems with format functions."
+        },
+        {
+            "option": "-Wformat-signedness",
+            "description": "Warn about sign differences with format functions."
+        },
+        {
+            "option": "-Wformat-truncation",
+            "description": "Warn about calls to snprintf and similar functions that truncate output. Same as -Wformat-"
+        },
+        {
+            "option": "-Wformat-y2k",
+            "description": "Warn about strftime formats yielding 2-digit years."
+        },
+        {
+            "option": "-Wformat-zero-length",
+            "description": "Warn about zero-length formats."
+        },
+        {
+            "option": "-Wframe-address",
+            "description": "Warn when __builtin_frame_address or __builtin_return_address is used unsafely."
+        },
+        {
+            "option": "-Wfree-nonheap-object",
+            "description": "Warn when attempting to free a non-heap object."
+        },
+        {
+            "option": "-Wfunction-elimination",
+            "description": "Warn about function call elimination."
+        },
+        {
+            "option": "-Whsa",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-Wif-not-aligned",
+            "description": "Warn when the field in a struct is not aligned."
+        },
+        {
+            "option": "-Wignored-attributes",
+            "description": "Warn whenever attributes are ignored."
+        },
+        {
+            "option": "-Wignored-qualifiers",
+            "description": "Warn whenever type qualifiers are ignored."
+        },
+        {
+            "option": "-Wimplicit",
+            "description": "Warn about implicit declarations."
+        },
+        {
+            "option": "-Wimplicit-fallthrough",
+            "description": "Same as -Wimplicit-fallthrough=3 (or, in negated form, -Wimplicit-fallthrough=0)."
+        },
+        {
+            "option": "-Wimplicit-int",
+            "description": "Warn when a declaration does not specify a type."
+        },
+        {
+            "option": "-Wimplicit-interface",
+            "description": "Warn about calls with implicit interface."
+        },
+        {
+            "option": "-Wimplicit-procedure",
+            "description": "Warn about called procedures not explicitly declared."
+        },
+        {
+            "option": "-Wimport",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-Winaccessible-base",
+            "description": "Warn when a base is inaccessible in derived due to ambiguity."
+        },
+        {
+            "option": "-Winfinite-recursion",
+            "description": "Warn for infinitely recursive calls."
+        },
+        {
+            "option": "-Winherited-variadic-ctor",
+            "description": "Warn about C++11 inheriting constructors when the base has a variadic constructor."
+        },
+        {
+            "option": "-Winit-list-lifetime",
+            "description": "Warn about uses of std::initializer_list that can result in dangling pointers."
+        },
+        {
+            "option": "-Winit-self",
+            "description": "Warn about variables which are initialized to themselves."
+        },
+        {
+            "option": "-Winline",
+            "description": "Warn when an inlined function cannot be inlined."
+        },
+        {
+            "option": "-Wint-conversion",
+            "description": "Warn about incompatible integer to pointer and pointer to integer conversions."
+        },
+        {
+            "option": "-Wint-in-bool-context",
+            "description": "Warn for suspicious integer expressions in boolean context."
+        },
+        {
+            "option": "-Wint-to-pointer-cast",
+            "description": "Warn when there is a cast to a pointer from an integer of a different size."
+        },
+        {
+            "option": "-Winteger-division",
+            "description": "Warn about constant integer divisions with truncated results."
+        },
+        {
+            "option": "-Winterference-size",
+            "description": "Warn about nonsensical values of --param destructive-interference-size or constructive-"
+        },
+        {
+            "option": "-Wintrinsic-shadow",
+            "description": "Warn if a user-procedure has the same name as an intrinsic."
+        },
+        {
+            "option": "-Wintrinsics-std",
+            "description": "Warn on intrinsics not part of the selected standard."
+        },
+        {
+            "option": "-Winvalid-constexpr",
+            "description": "Warn when a function never produces a constant expression."
+        },
+        {
+            "option": "-Winvalid-imported-macros",
+            "description": "Warn about macros that have conflicting header units definitions."
+        },
+        {
+            "option": "-Winvalid-memory-model",
+            "description": "Warn when an atomic memory model parameter is known to be outside the valid range."
+        },
+        {
+            "option": "-Winvalid-offsetof",
+            "description": "Warn about invalid uses of the \"offsetof\" macro."
+        },
+        {
+            "option": "-Winvalid-pch",
+            "description": "Warn about PCH files that are found but not used."
+        },
+        {
+            "option": "-Winvalid-utf8",
+            "description": "Warn about invalid UTF-8 characters."
+        },
+        {
+            "option": "-Wjump-misses-init",
+            "description": "Warn when a jump misses a variable initialization."
+        },
+        {
+            "option": "-Wlarger-than-",
+            "description": "Same as -Wlarger-than=."
+        },
+        {
+            "option": "-Wline-truncation",
+            "description": "Warn about truncated source lines."
+        },
+        {
+            "option": "-Wliteral-suffix",
+            "description": "Warn when a string or character literal is followed by a ud-suffix which does not begin with"
+        },
+        {
+            "option": "-Wlogical-not-parentheses",
+            "description": "Warn when logical not is used on the left hand side operand of a comparison."
+        },
+        {
+            "option": "-Wlogical-op",
+            "description": "Warn when a logical operator is suspiciously always evaluating to true or false."
+        },
+        {
+            "option": "-Wlong-long",
+            "description": "Do not warn about using \"long long\" when -pedantic."
+        },
+        {
+            "option": "-Wmain",
+            "description": "Warn about suspicious declarations of \"main\"."
+        },
+        {
+            "option": "-Wmaybe-uninitialized",
+            "description": "Warn about maybe uninitialized automatic variables."
+        },
+        {
+            "option": "-Wmemset-elt-size",
+            "description": "Warn about suspicious calls to memset where the third argument contains the number of"
+        },
+        {
+            "option": "-Wmemset-transposed-args",
+            "description": "Warn about suspicious calls to memset where the third argument is constant literal zero and"
+        },
+        {
+            "option": "-Wmisleading-indentation",
+            "description": "Warn when the indentation of the code does not reflect the block structure."
+        },
+        {
+            "option": "-Wmismatched-dealloc",
+            "description": "Warn for deallocation calls with arguments returned from mismatched allocation functions."
+        },
+        {
+            "option": "-Wmismatched-new-delete",
+            "description": "Warn for mismatches between calls to operator new or delete and the corresponding call to"
+        },
+        {
+            "option": "-Wmismatched-special-enum",
+            "description": "Warn when a special enum is declared with the wrong base type."
+        },
+        {
+            "option": "-Wmismatched-tags",
+            "description": "Warn when a class is redeclared or referenced using a mismatched class-key."
+        },
+        {
+            "option": "-Wmissing-attributes",
+            "description": "Warn about declarations of entities that may be missing attributes that related entities"
+        },
+        {
+            "option": "-Wmissing-braces",
+            "description": "Warn about possibly missing braces around initializers."
+        },
+        {
+            "option": "-Wmissing-declarations",
+            "description": "Warn about global functions without previous declarations."
+        },
+        {
+            "option": "-Wmissing-format-attribute",
+            "description": "Same as -Wsuggest-attribute=format."
+        },
+        {
+            "option": "-Wmissing-include-dirs",
+            "description": "Warn about user-specified include directories that do not exist."
+        },
+        {
+            "option": "-Wmissing-noreturn",
+            "description": "Same as -Wsuggest-attribute=noreturn."
+        },
+        {
+            "option": "-Wmissing-parameter-type",
+            "description": "Warn about function parameters declared without a type specifier in K&R-style functions."
+        },
+        {
+            "option": "-Wmissing-profile",
+            "description": "Warn in case profiles in -fprofile-use do not exist."
+        },
+        {
+            "option": "-Wmissing-prototypes",
+            "description": "Warn about global functions without prototypes."
+        },
+        {
+            "option": "-Wmissing-requires",
+            "description": "Warn about likely missing requires keyword."
+        },
+        {
+            "option": "-Wmissing-template-keyword",
+            "description": "Warn when the template keyword is missing after a member access token in a dependent member"
+        },
+        {
+            "option": "-Wmudflap",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-Wmultichar",
+            "description": "Warn about use of multi-character character constants."
+        },
+        {
+            "option": "-Wmultiple-inheritance",
+            "description": "Warn on direct multiple inheritance."
+        },
+        {
+            "option": "-Wmultistatement-macros",
+            "description": "Warn about unsafe macros expanding to multiple statements used as a body of a clause such as"
+        },
+        {
+            "option": "-Wnamespaces",
+            "description": "Warn on namespace definition."
+        },
+        {
+            "option": "-Wnarrowing",
+            "description": "Warn about narrowing conversions within { } that are ill-formed in C++11."
+        },
+        {
+            "option": "-Wnested-externs",
+            "description": "Warn about \"extern\" declarations not at file scope."
+        },
+        {
+            "option": "-Wno-alloca-larger-than",
+            "description": "Disable Walloca-larger-than= warning.  Equivalent to Walloca-larger-than=<SIZE_MAX> or"
+        },
+        {
+            "option": "-Wno-frame-larger-than",
+            "description": "Disable -Wframe-larger-than= warning.  Equivalent to -Wframe-larger-than=<SIZE_MAX> or"
+        },
+        {
+            "option": "-Wno-larger-than",
+            "description": "Disable -Wlarger-than= warning.  Equivalent to -Wlarger-than=<SIZE_MAX> or larger.  Same as"
+        },
+        {
+            "option": "-Wno-stack-usage",
+            "description": "Disable Wstack-usage= warning.  Equivalent to Wstack-usage=<SIZE_MAX> or larger.  Same as"
+        },
+        {
+            "option": "-Wno-vla-larger-than",
+            "description": "Disable Wvla-larger-than= warning.  Equivalent to Wvla-larger-than=<SIZE_MAX> or larger."
+        },
+        {
+            "option": "-Wnoexcept",
+            "description": "Warn when a noexcept expression evaluates to false even though the expression can't actually"
+        },
+        {
+            "option": "-Wnoexcept-type",
+            "description": "Warn if C++17 noexcept function type will change the mangled name of a symbol."
+        },
+        {
+            "option": "-Wnon-template-friend",
+            "description": "Warn when non-templatized friend functions are declared within a template."
+        },
+        {
+            "option": "-Wnon-virtual-dtor",
+            "description": "Warn about non-virtual destructors."
+        },
+        {
+            "option": "-Wnonnull",
+            "description": "Warn about NULL being passed to argument slots marked as requiring non-NULL."
+        },
+        {
+            "option": "-Wnonnull-compare",
+            "description": "Warn if comparing pointer parameter with nonnull attribute with NULL."
+        },
+        {
+            "option": "-Wnormalized",
+            "description": "Same as -Wnormalized=nfc (or, in negated form, -Wnormalized=none)."
+        },
+        {
+            "option": "-Wnull-dereference",
+            "description": "Warn if dereferencing a NULL pointer may lead to erroneous or undefined behavior."
+        },
+        {
+            "option": "-Wobjc-root-class",
+            "description": "Warn if a class interface has no superclass.  Root classes may use an attribute to suppress"
+        },
+        {
+            "option": "-Wold-style-cast",
+            "description": "Warn if a C-style cast is used in a program."
+        },
+        {
+            "option": "-Wold-style-declaration",
+            "description": "Warn for obsolescent usage in a declaration."
+        },
+        {
+            "option": "-Wold-style-definition",
+            "description": "Warn if an old-style parameter definition is used."
+        },
+        {
+            "option": "-Wopenacc-parallelism",
+            "description": "Warn about potentially suboptimal choices related to OpenACC parallelism."
+        },
+        {
+            "option": "-Wopenmp-simd",
+            "description": "Warn if a simd directive is overridden by the vectorizer cost model."
+        },
+        {
+            "option": "-Woverflow",
+            "description": "Warn about overflow in arithmetic expressions."
+        },
+        {
+            "option": "-Woverlength-strings",
+            "description": "Warn if a string is longer than the maximum portable length specified by the standard."
+        },
+        {
+            "option": "-Woverloaded-virtual",
+            "description": "Warn about overloaded virtual function names.  Same as -Woverloaded-virtual=."
+        },
+        {
+            "option": "-Woverride-init",
+            "description": "Warn about overriding initializers without side effects."
+        },
+        {
+            "option": "-Woverwrite-recursive",
+            "description": "Warn that -fno-automatic may break recursion."
+        },
+        {
+            "option": "-Wpacked",
+            "description": "Warn when the packed attribute has no effect on struct layout."
+        },
+        {
+            "option": "-Wpacked-bitfield-compat",
+            "description": "Warn about packed bit-fields whose offset changed in GCC 4.4."
+        },
+        {
+            "option": "-Wpacked-not-aligned",
+            "description": "Warn when fields in a struct with the packed attribute are misaligned."
+        },
+        {
+            "option": "-Wpadded",
+            "description": "Warn when padding is required to align structure members."
+        },
+        {
+            "option": "-Wparentheses",
+            "description": "Warn about possibly missing parentheses."
+        },
+        {
+            "option": "-Wpedantic",
+            "description": "Issue warnings needed for strict compliance to the standard."
+        },
+        {
+            "option": "-Wpessimizing-move",
+            "description": "Warn about calling std::move on a local object in a return statement preventing copy elision."
+        },
+        {
+            "option": "-Wplacement-new",
+            "description": "Warn for placement new expressions with undefined behavior.  Same as -Wplacement-new=."
+        },
+        {
+            "option": "-Wpmf-conversions",
+            "description": "Warn when converting the type of pointers to member functions."
+        },
+        {
+            "option": "-Wpointer-arith",
+            "description": "Warn about function pointer arithmetic."
+        },
+        {
+            "option": "-Wpointer-compare",
+            "description": "Warn when a pointer is compared with a zero character constant."
+        },
+        {
+            "option": "-Wpointer-sign",
+            "description": "Warn when a pointer differs in signedness in an assignment."
+        },
+        {
+            "option": "-Wpointer-to-int-cast",
+            "description": "Warn when a pointer is cast to an integer of a different size."
+        },
+        {
+            "option": "-Wpragmas",
+            "description": "Warn about misuses of pragmas."
+        },
+        {
+            "option": "-Wprio-ctor-dtor",
+            "description": "Warn if constructor or destructors with priorities from 0 to 100 are used."
+        },
+        {
+            "option": "-Wproperty-assign-default",
+            "description": "Warn if a property for an Objective-C object has no assign semantics specified."
+        },
+        {
+            "option": "-Wprotocol",
+            "description": "Warn if inherited methods are unimplemented."
+        },
+        {
+            "option": "-Wpsabi",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-Wrange-loop-construct",
+            "description": "Warn when a range-based for-loop is creating unnecessary copies."
+        },
+        {
+            "option": "-Wreal-q-constant",
+            "description": "Warn about real-literal-constants with 'q' exponent-letter."
+        },
+        {
+            "option": "-Wrealloc-lhs",
+            "description": "Warn when a left-hand-side array variable is reallocated."
+        },
+        {
+            "option": "-Wrealloc-lhs-all",
+            "description": "Warn when a left-hand-side variable is reallocated."
+        },
+        {
+            "option": "-Wredundant-decls",
+            "description": "Warn about multiple declarations of the same object."
+        },
+        {
+            "option": "-Wredundant-move",
+            "description": "Warn about redundant calls to std::move."
+        },
+        {
+            "option": "-Wredundant-tags",
+            "description": "Warn when a class or enumerated type is referenced using a redundant class-key."
+        },
+        {
+            "option": "-Wregister",
+            "description": "Warn about uses of register storage specifier."
+        },
+        {
+            "option": "-Wreorder",
+            "description": "Warn when the compiler reorders code."
+        },
+        {
+            "option": "-Wrestrict",
+            "description": "Warn when an argument passed to a restrict-qualified parameter aliases with another argument."
+        },
+        {
+            "option": "-Wreturn-local-addr",
+            "description": "Warn about returning a pointer/reference to a local or temporary variable."
+        },
+        {
+            "option": "-Wreturn-type",
+            "description": "Warn whenever a function's return type defaults to \"int\" (C), or about inconsistent return"
+        },
+        {
+            "option": "-Wscalar-storage-order",
+            "description": "Warn on suspicious constructs involving reverse scalar storage order."
+        },
+        {
+            "option": "-Wselector",
+            "description": "Warn if a selector has multiple methods."
+        },
+        {
+            "option": "-Wself-move",
+            "description": "Warn when a value is moved to itself with std::move."
+        },
+        {
+            "option": "-Wsequence-point",
+            "description": "Warn about possible violations of sequence point rules."
+        },
+        {
+            "option": "-Wshadow",
+            "description": "Warn when one variable shadows another.  Same as -Wshadow=global."
+        },
+        {
+            "option": "-Wshadow-compatible-local",
+            "description": "Same as -Wshadow=compatible-local."
+        },
+        {
+            "option": "-Wshadow-ivar",
+            "description": "Warn if a local declaration hides an instance variable."
+        },
+        {
+            "option": "-Wshadow-local",
+            "description": "Same as -Wshadow=local."
+        },
+        {
+            "option": "-Wshadow=compatible-local",
+            "description": "Warn when one local variable shadows another local variable or parameter of compatible type."
+        },
+        {
+            "option": "-Wshadow=global",
+            "description": "Warn when one variable shadows another (globally).  Same as -Wshadow."
+        },
+        {
+            "option": "-Wshadow=local",
+            "description": "Warn when one local variable shadows another local variable or parameter."
+        },
+        {
+            "option": "-Wshift-count-negative",
+            "description": "Warn if shift count is negative."
+        },
+        {
+            "option": "-Wshift-count-overflow",
+            "description": "Warn if shift count >= width of type."
+        },
+        {
+            "option": "-Wshift-negative-value",
+            "description": "Warn if left shifting a negative value."
+        },
+        {
+            "option": "-Wshift-overflow",
+            "description": "Warn if left shift of a signed value overflows.  Same as -Wshift-overflow=."
+        },
+        {
+            "option": "-Wsign-compare",
+            "description": "Warn about signed-unsigned comparisons."
+        },
+        {
+            "option": "-Wsign-conversion",
+            "description": "Warn for implicit type conversions between signed and unsigned integers."
+        },
+        {
+            "option": "-Wsign-promo",
+            "description": "Warn when overload promotes from unsigned to signed."
+        },
+        {
+            "option": "-Wsized-deallocation",
+            "description": "Warn about missing sized deallocation functions."
+        },
+        {
+            "option": "-Wsizeof-array-argument",
+            "description": "Warn when sizeof is applied on a parameter declared as an array."
+        },
+        {
+            "option": "-Wsizeof-array-div",
+            "description": "Warn about divisions of two sizeof operators when the first one is applied to an array and"
+        },
+        {
+            "option": "-Wsizeof-pointer-div",
+            "description": "Warn about suspicious divisions of two sizeof expressions that don't work correctly with"
+        },
+        {
+            "option": "-Wsizeof-pointer-memaccess",
+            "description": "Warn about suspicious length parameters to certain string functions if the argument uses"
+        },
+        {
+            "option": "-Wstack-protector",
+            "description": "Warn when not issuing stack smashing protection for some reason."
+        },
+        {
+            "option": "-Wstrict-aliasing",
+            "description": "Warn about code which might break strict aliasing rules."
+        },
+        {
+            "option": "-Wstrict-flex-arrays",
+            "description": "Warn about inproper usages of flexible array members according to the level of -fstrict-flex-"
+        },
+        {
+            "option": "-Wstrict-null-sentinel",
+            "description": "Warn about uncasted NULL used as sentinel."
+        },
+        {
+            "option": "-Wstrict-prototypes",
+            "description": "Warn about unprototyped function declarations."
+        },
+        {
+            "option": "-Wstrict-selector-match",
+            "description": "Warn if type signatures of candidate methods do not match exactly."
+        },
+        {
+            "option": "-Wstring-compare",
+            "description": "Warn about calls to strcmp and strncmp used in equality expressions that are necessarily"
+        },
+        {
+            "option": "-Wstringop-overflow",
+            "description": "Warn about buffer overflow in string manipulation functions like memcpy and strcpy.  Same as"
+        },
+        {
+            "option": "-Wstringop-overread",
+            "description": "Warn about reading past the end of a source array in string manipulation functions like"
+        },
+        {
+            "option": "-Wstringop-truncation",
+            "description": "Warn about truncation in string manipulation functions like strncat and strncpy."
+        },
+        {
+            "option": "-Wsubobject-linkage",
+            "description": "Warn if a class type has a base or a field whose type uses the anonymous namespace or"
+        },
+        {
+            "option": "-Wsuggest-attribute=cold",
+            "description": "Warn about functions which might be candidates for __attribute__((cold))."
+        },
+        {
+            "option": "-Wsuggest-attribute=const",
+            "description": "Warn about functions which might be candidates for __attribute__((const))."
+        },
+        {
+            "option": "-Wsuggest-attribute=format",
+            "description": "Warn about functions which might be candidates for format attributes."
+        },
+        {
+            "option": "-Wsuggest-attribute=malloc",
+            "description": "Warn about functions which might be candidates for __attribute__((malloc))."
+        },
+        {
+            "option": "-Wsuggest-attribute=pure",
+            "description": "Warn about functions which might be candidates for __attribute__((pure))."
+        },
+        {
+            "option": "-Wsuggest-final-methods",
+            "description": "Warn about C++ virtual methods where adding final keyword would improve code quality."
+        },
+        {
+            "option": "-Wsuggest-final-types",
+            "description": "Warn about C++ polymorphic types where adding final keyword would improve code quality."
+        },
+        {
+            "option": "-Wsuggest-override",
+            "description": "Suggest that the override keyword be used when the declaration of a virtual function"
+        },
+        {
+            "option": "-Wsurprising",
+            "description": "Warn about \"suspicious\" constructs."
+        },
+        {
+            "option": "-Wswitch",
+            "description": "Warn about enumerated switches, with no default, missing a case."
+        },
+        {
+            "option": "-Wswitch-bool",
+            "description": "Warn about switches with boolean controlling expression."
+        },
+        {
+            "option": "-Wswitch-default",
+            "description": "Warn about enumerated switches missing a \"default:\" statement."
+        },
+        {
+            "option": "-Wswitch-enum",
+            "description": "Warn about all enumerated switches missing a specific case."
+        },
+        {
+            "option": "-Wswitch-outside-range",
+            "description": "Warn about switch values that are outside of the switch's type range."
+        },
+        {
+            "option": "-Wswitch-unreachable",
+            "description": "Warn about statements between switch's controlling expression and the first case."
+        },
+        {
+            "option": "-Wsync-nand",
+            "description": "Warn when __sync_fetch_and_nand and __sync_nand_and_fetch built-in functions are used."
+        },
+        {
+            "option": "-Wsynth",
+            "description": "Deprecated.  This switch has no effect."
+        },
+        {
+            "option": "-Wsystem-headers",
+            "description": "Do not suppress warnings from system headers."
+        },
+        {
+            "option": "-Wtabs",
+            "description": "Permit nonconforming uses of the tab character."
+        },
+        {
+            "option": "-Wtarget-lifetime",
+            "description": "Warn if the pointer in a pointer assignment might outlive its target."
+        },
+        {
+            "option": "-Wtautological-compare",
+            "description": "Warn if a comparison always evaluates to true or false."
+        },
+        {
+            "option": "-Wtemplates",
+            "description": "Warn on primary template declaration."
+        },
+        {
+            "option": "-Wterminate",
+            "description": "Warn if a throw expression will always result in a call to terminate()."
+        },
+        {
+            "option": "-Wtraditional",
+            "description": "Warn about features not present in traditional C."
+        },
+        {
+            "option": "-Wtraditional-conversion",
+            "description": "Warn of prototypes causing type conversions different from what would happen in the absence"
+        },
+        {
+            "option": "-Wtrampolines",
+            "description": "Warn whenever a trampoline is generated."
+        },
+        {
+            "option": "-Wtrigraphs",
+            "description": "Warn if trigraphs are encountered that might affect the meaning of the program."
+        },
+        {
+            "option": "-Wtrivial-auto-var-init",
+            "description": "Warn about cases where -ftrivial-auto-var-init cannot initialize an auto variable."
+        },
+        {
+            "option": "-Wtsan",
+            "description": "Warn about unsupported features in ThreadSanitizer."
+        },
+        {
+            "option": "-Wtype-limits",
+            "description": "Warn if a comparison is always true or always false due to the limited range of the data"
+        },
+        {
+            "option": "-Wundeclared-selector",
+            "description": "Warn about @selector()s without previously declared methods."
+        },
+        {
+            "option": "-Wundef",
+            "description": "Warn if an undefined macro is used in an #if directive."
+        },
+        {
+            "option": "-Wundefined-do-loop",
+            "description": "Warn about an invalid DO loop."
+        },
+        {
+            "option": "-Wunderflow",
+            "description": "Warn about underflow of numerical constant expressions."
+        },
+        {
+            "option": "-Wunicode",
+            "description": "Warn about invalid forms of delimited or named escape sequences."
+        },
+        {
+            "option": "-Wuninitialized",
+            "description": "Warn about uninitialized automatic variables."
+        },
+        {
+            "option": "-Wunknown-pragmas",
+            "description": "Warn about unrecognized pragmas."
+        },
+        {
+            "option": "-Wunreachable-code",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-Wunused",
+            "description": "Enable all -Wunused- warnings."
+        },
+        {
+            "option": "-Wunused-but-set-parameter",
+            "description": "Warn when a function parameter is only set, otherwise unused."
+        },
+        {
+            "option": "-Wunused-but-set-variable",
+            "description": "Warn when a variable is only set, otherwise unused."
+        },
+        {
+            "option": "-Wunused-const-variable",
+            "description": "Warn when a const variable is unused.  Same as -Wunused-const-variable=."
+        },
+        {
+            "option": "-Wunused-dummy-argument",
+            "description": "Warn about unused dummy arguments."
+        },
+        {
+            "option": "-Wunused-function",
+            "description": "Warn when a function is unused."
+        },
+        {
+            "option": "-Wunused-label",
+            "description": "Warn when a label is unused."
+        },
+        {
+            "option": "-Wunused-local-typedefs",
+            "description": "Warn when typedefs locally defined in a function are not used."
+        },
+        {
+            "option": "-Wunused-macros",
+            "description": "Warn about macros defined in the main file that are not used."
+        },
+        {
+            "option": "-Wunused-parameter",
+            "description": "Warn when a function parameter is unused."
+        },
+        {
+            "option": "-Wunused-result",
+            "description": "Warn if a caller of a function, marked with attribute warn_unused_result, does not use its"
+        },
+        {
+            "option": "-Wunused-value",
+            "description": "Warn when an expression value is unused."
+        },
+        {
+            "option": "-Wunused-variable",
+            "description": "Warn when a variable is unused."
+        },
+        {
+            "option": "-Wuse-after-free",
+            "description": "Warn for uses of pointers to deallocated storage."
+        },
+        {
+            "option": "-Wuse-without-only",
+            "description": "Warn about USE statements that have no ONLY qualifier."
+        },
+        {
+            "option": "-Wuseless-cast",
+            "description": "Warn about useless casts."
+        },
+        {
+            "option": "-Wvarargs",
+            "description": "Warn about questionable usage of the macros used to retrieve variable arguments."
+        },
+        {
+            "option": "-Wvariadic-macros",
+            "description": "Warn about using variadic macros."
+        },
+        {
+            "option": "-Wvexing-parse",
+            "description": "Warn about the most vexing parse syntactic ambiguity."
+        },
+        {
+            "option": "-Wvirtual-inheritance",
+            "description": "Warn on direct virtual inheritance."
+        },
+        {
+            "option": "-Wvirtual-move-assign",
+            "description": "Warn if a virtual base has a non-trivial move assignment operator."
+        },
+        {
+            "option": "-Wvla",
+            "description": "Warn if a variable length array is used."
+        },
+        {
+            "option": "-Wvla-parameter",
+            "description": "Warn about mismatched declarations of VLA parameters."
+        },
+        {
+            "option": "-Wvolatile",
+            "description": "Warn about deprecated uses of volatile qualifier."
+        },
+        {
+            "option": "-Wvolatile-register-var",
+            "description": "Warn when a register variable is declared volatile."
+        },
+        {
+            "option": "-Wwrite-strings",
+            "description": "In C++, nonzero means warn about deprecated conversion from string literals to 'char *'.  In"
+        },
+        {
+            "option": "-Wxor-used-as-pow",
+            "description": "Warn about xor operators where it appears the user meant exponentiation."
+        },
+        {
+            "option": "-Wzero-length-bounds",
+            "description": "Warn about accesses to interior zero-length array members."
+        },
+        {
+            "option": "-Wzerotrip",
+            "description": "Warn about zero-trip DO loops."
+        }
+    ],
+    "Optimization": [
+        {
+            "option": "-Ofast",
+            "description": "Optimize for speed disregarding exact standards compliance."
+        },
+        {
+            "option": "-Og",
+            "description": "Optimize for debugging experience rather than speed or size."
+        },
+        {
+            "option": "-Os",
+            "description": "Optimize for space rather than speed."
+        },
+        {
+            "option": "-Oz",
+            "description": "Optimize for space aggressively rather than speed."
+        },
+        {
+            "option": "-Wdisabled-optimization",
+            "description": "Warn when an optimization pass is disabled."
+        },
+        {
+            "option": "-Wlto-type-mismatch",
+            "description": "During link time optimization warn about mismatched types of global declarations."
+        },
+        {
+            "option": "-Wodr",
+            "description": "Warn about some C++ One Definition Rule violations during link time optimization."
+        },
+        {
+            "option": "-Wstrict-overflow",
+            "description": "Warn about optimizations that assume that signed overflow is undefined."
+        },
+        {
+            "option": "-fabi-compat-version=",
+            "description": "The version of the C++ ABI used for -Wabi warnings and link compatibility aliases."
+        },
+        {
+            "option": "-fabi-version=",
+            "description": "The version of the C++ ABI in use."
+        },
+        {
+            "option": "-faccess-control",
+            "description": "Enforce class member access control semantics."
+        },
+        {
+            "option": "-fada-spec-parent=unit",
+            "description": "Dump Ada specs as child units of given parent."
+        },
+        {
+            "option": "-falign-functions",
+            "description": "Align the start of functions."
+        },
+        {
+            "option": "-falign-functions=",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-falign-jumps",
+            "description": "Align labels which are only reached by jumping."
+        },
+        {
+            "option": "-falign-jumps=",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-falign-labels",
+            "description": "Align all labels."
+        },
+        {
+            "option": "-falign-labels=",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-falign-loops",
+            "description": "Align the start of loops."
+        },
+        {
+            "option": "-falign-loops=",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-faligned-new",
+            "description": "Support C++17 allocation of over-aligned types.  Same as -faligned-new=."
+        },
+        {
+            "option": "-fall-virtual",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fallocation-dce",
+            "description": "Tell DCE to remove unused C++ allocations."
+        },
+        {
+            "option": "-fallow-store-data-races",
+            "description": "Allow the compiler to introduce new data races on stores."
+        },
+        {
+            "option": "-falt-external-templates",
+            "description": "No longer supported."
+        },
+        {
+            "option": "-fanalyzer",
+            "description": "Enable static analysis pass."
+        },
+        {
+            "option": "-fanalyzer-call-summaries",
+            "description": "Approximate the effect of function calls to simplify analysis."
+        },
+        {
+            "option": "-fanalyzer-checker=",
+            "description": "Restrict the analyzer to run just the named checker."
+        },
+        {
+            "option": "-fanalyzer-feasibility",
+            "description": "Verify that paths are feasible when emitting diagnostics."
+        },
+        {
+            "option": "-fanalyzer-fine-grained",
+            "description": "Avoid combining multiple statements into one exploded edge."
+        },
+        {
+            "option": "-fanalyzer-state-merge",
+            "description": "Merge similar-enough states during analysis."
+        },
+        {
+            "option": "-fanalyzer-state-purge",
+            "description": "Purge unneeded state during analysis."
+        },
+        {
+            "option": "-fanalyzer-transitivity",
+            "description": "Enable transitivity of constraints during analysis."
+        },
+        {
+            "option": "-fanalyzer-undo-inlining",
+            "description": "Try to reconstruct function calls and returns after inlining."
+        },
+        {
+            "option": "-fanalyzer-verbose-edges",
+            "description": "Emit more verbose descriptions of control flow in diagnostics."
+        },
+        {
+            "option": "-fanalyzer-verbosity=",
+            "description": "Control which events are displayed in diagnostic paths."
+        },
+        {
+            "option": "-fargument-alias",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-fargument-noalias",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-fargument-noalias-global",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-fasm",
+            "description": "Recognize the \"asm\" keyword."
+        },
+        {
+            "option": "-fassociative-math",
+            "description": "Allow optimization for floating-point arithmetic which may change the result of the"
+        },
+        {
+            "option": "-fauto-inc-dec",
+            "description": "Generate auto-inc/dec instructions."
+        },
+        {
+            "option": "-fauto-profile",
+            "description": "Use sample profile information for call graph node weights. The default profile file is"
+        },
+        {
+            "option": "-fauto-profile=",
+            "description": "Use sample profile information for call graph node weights. The profile file is specified in"
+        },
+        {
+            "option": "-fbit-tests",
+            "description": "Use bit tests for sufficiently large switch statements."
+        },
+        {
+            "option": "-fbranch-count-reg",
+            "description": "Replace add, compare, branch with branch on count register."
+        },
+        {
+            "option": "-fbranch-probabilities",
+            "description": "Use profiling information for branch probabilities."
+        },
+        {
+            "option": "-fbtr-bb-exclusive",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fbuilding-libgcc",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fbuiltin",
+            "description": "Recognize built-in functions."
+        },
+        {
+            "option": "-fbuiltin-",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fcaller-saves",
+            "description": "Save registers around function calls."
+        },
+        {
+            "option": "-fcallgraph-info",
+            "description": "Output callgraph information on a per-file basis."
+        },
+        {
+            "option": "-fcallgraph-info=",
+            "description": "Output callgraph information on a per-file basis with decorations."
+        },
+        {
+            "option": "-fcanon-prefix-map",
+            "description": "For -f*-prefix-map= options compare canonicalized pathnames rather than just strings."
+        },
+        {
+            "option": "-fcanonical-system-headers",
+            "description": "Where shorter, use canonicalized paths to systems headers."
+        },
+        {
+            "option": "-fcf-protection",
+            "description": "Same as -fcf-protection=full."
+        },
+        {
+            "option": "-fchar8_t",
+            "description": "Enable the char8_t fundamental type and use it as the type for UTF-8 string and character"
+        },
+        {
+            "option": "-fcheck-data-deps",
+            "description": "This switch is deprecated; do not use."
+        },
+        {
+            "option": "-fcheck-new",
+            "description": "Check the return value of new in C++."
+        },
+        {
+            "option": "-fcheck-pointer-bounds",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchecking",
+            "description": "Perform internal consistency checkings."
+        },
+        {
+            "option": "-fchecking=",
+            "description": "Perform internal consistency checkings."
+        },
+        {
+            "option": "-fchkp-check-read",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-check-write",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-instrument-calls",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-narrow-bounds",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-optimize",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fchkp-store-bounds",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-use-static-bounds",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fchkp-use-wrappers",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-fcilkplus",
+            "description": "Removed in GCC 8.  This switch has no effect."
+        },
+        {
+            "option": "-fcode-hoisting",
+            "description": "Enable code hoisting."
+        },
+        {
+            "option": "-fcommon",
+            "description": "Put uninitialized globals in the common section."
+        },
+        {
+            "option": "-fcompare-debug-second",
+            "description": "Run only the second compilation of -fcompare-debug."
+        },
+        {
+            "option": "-fcompare-debug[=<opts>]",
+            "description": "Compile with and without e.g. -gtoggle, and compare the final-insns dump."
+        },
+        {
+            "option": "-fcompare-elim",
+            "description": "Perform comparison elimination after register allocation has finished."
+        },
+        {
+            "option": "-fconcepts",
+            "description": "Enable support for C++ concepts."
+        },
+        {
+            "option": "-fconcepts-ts",
+            "description": "Enable certain features present in the Concepts TS."
+        },
+        {
+            "option": "-fcond-mismatch",
+            "description": "Allow the arguments of the '?' operator to have different types."
+        },
+        {
+            "option": "-fconserve-space",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fconserve-stack",
+            "description": "Do not perform optimizations increasing noticeably stack usage."
+        },
+        {
+            "option": "-fconstexpr-fp-except",
+            "description": "Allow IEC559 floating point exceptions in constant expressions."
+        },
+        {
+            "option": "-fcontracts",
+            "description": "Enable certain features present in drafts of C++ Contracts."
+        },
+        {
+            "option": "-fcoroutines",
+            "description": "Enable C++ coroutines (experimental)."
+        },
+        {
+            "option": "-fcprop-registers",
+            "description": "Perform a register copy-propagation optimization pass."
+        },
+        {
+            "option": "-fcrossjumping",
+            "description": "Perform cross-jumping optimization."
+        },
+        {
+            "option": "-fcse-follow-jumps",
+            "description": "When running CSE, follow jumps to their targets."
+        },
+        {
+            "option": "-fcse-skip-blocks",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fcx-fortran-rules",
+            "description": "Complex multiplication and division follow Fortran rules."
+        },
+        {
+            "option": "-fcx-limited-range",
+            "description": "Omit range reduction step when performing complex division."
+        },
+        {
+            "option": "-fdata-sections",
+            "description": "Place data items into their own section."
+        },
+        {
+            "option": "-fdbg-cnt-list",
+            "description": "List all available debugging counters with their limits and counts."
+        },
+        {
+            "option": "-fdce",
+            "description": "Use the RTL dead code elimination pass."
+        },
+        {
+            "option": "-fdebug-cpp",
+            "description": "Emit debug annotations during preprocessing."
+        },
+        {
+            "option": "-fdebug-types-section",
+            "description": "Output .debug_types section when using DWARF v4 debuginfo."
+        },
+        {
+            "option": "-fdeclone-ctor-dtor",
+            "description": "Factor complex constructors and destructors to favor space over speed."
+        },
+        {
+            "option": "-fdeduce-init-list",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fdefault-inline",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fdefer-pop",
+            "description": "Defer popping functions args from stack until later."
+        },
+        {
+            "option": "-fdelayed-branch",
+            "description": "Attempt to fill delay slots of branch instructions."
+        },
+        {
+            "option": "-fdelete-dead-exceptions",
+            "description": "Delete dead instructions that may throw exceptions."
+        },
+        {
+            "option": "-fdevirtualize",
+            "description": "Try to convert virtual calls to direct ones."
+        },
+        {
+            "option": "-fdevirtualize-at-ltrans",
+            "description": "Stream extra data to support more aggressive devirtualization in LTO local transformation"
+        },
+        {
+            "option": "-fdiagnostics-color",
+            "description": "Same as -fdiagnostics-color=always (or, in negated form, -fdiagnostics-color=never)."
+        },
+        {
+            "option": "-fdiagnostics-path-format=",
+            "description": "Specify how to print any control-flow path associated with a diagnostic."
+        },
+        {
+            "option": "-fdiagnostics-plain-output",
+            "description": "Turn off any diagnostics features that complicate the output, such as line numbers, color,"
+        },
+        {
+            "option": "-fdiagnostics-show-caret",
+            "description": "Show the source line with a caret indicating the column."
+        },
+        {
+            "option": "-fdiagnostics-show-cwe",
+            "description": "Print CWE identifiers for diagnostic messages, where available."
+        },
+        {
+            "option": "-fdiagnostics-show-labels",
+            "description": "Show labels annotating ranges of source code when showing source."
+        },
+        {
+            "option": "-fdiagnostics-show-option",
+            "description": "Amend appropriate diagnostic messages with the command line option that controls them."
+        },
+        {
+            "option": "-fdiagnostics-show-rules",
+            "description": "Print any rules associated with diagnostic messages."
+        },
+        {
+            "option": "-fdirectives-only",
+            "description": "Preprocess directives only."
+        },
+        {
+            "option": "-fdollars-in-identifiers",
+            "description": "Permit '$' as an identifier character."
+        },
+        {
+            "option": "-fdse",
+            "description": "Use the RTL dead store elimination pass."
+        },
+        {
+            "option": "-fdump-ada-spec",
+            "description": "Write all declarations as Ada code transitively."
+        },
+        {
+            "option": "-fdump-ada-spec-slim",
+            "description": "Write all declarations as Ada code for the given file only."
+        },
+        {
+            "option": "-fdump-analyzer",
+            "description": "Dump various analyzer internals to SRCFILE.analyzer.txt."
+        },
+        {
+            "option": "-fdump-analyzer-callgraph",
+            "description": "Dump analyzer-specific call graph information to a SRCFILE.callgraph.dot file."
+        },
+        {
+            "option": "-fdump-analyzer-json",
+            "description": "Dump analyzer-specific data to a SRCFILE.analyzer.json.gz file."
+        },
+        {
+            "option": "-fdump-analyzer-stderr",
+            "description": "Dump various analyzer internals to stderr."
+        },
+        {
+            "option": "-fdump-analyzer-supergraph",
+            "description": "Dump the analyzer supergraph to a SRCFILE.supergraph.dot file."
+        },
+        {
+            "option": "-fdump-analyzer-untracked",
+            "description": "Emit custom warnings with internal details intended for analyzer developers."
+        },
+        {
+            "option": "-fdump-go-spec=filename",
+            "description": "Write all declarations to file as Go code."
+        },
+        {
+            "option": "-fdump-internal-locations",
+            "description": "Dump detailed information on GCC's internal representation of source code locations."
+        },
+        {
+            "option": "-fdump-noaddr",
+            "description": "Suppress output of addresses in debugging dumps."
+        },
+        {
+            "option": "-fdump-passes",
+            "description": "Dump optimization passes."
+        },
+        {
+            "option": "-fdump-unnumbered",
+            "description": "Suppress output of instruction numbers, line number notes and addresses in debugging dumps."
+        },
+        {
+            "option": "-fdump-unnumbered-links",
+            "description": "Suppress output of previous and next insn numbers in debugging dumps."
+        },
+        {
+            "option": "-fdwarf2-cfi-asm",
+            "description": "Enable CFI tables via GAS assembler directives."
+        },
+        {
+            "option": "-fearly-inlining",
+            "description": "Perform early inlining."
+        },
+        {
+            "option": "-felide-constructors",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-felide-type",
+            "description": "Do not elide common elements in template comparisons."
+        },
+        {
+            "option": "-feliminate-dwarf2-dups",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-femit-class-debug-always",
+            "description": "Do not suppress C++ class debug information."
+        },
+        {
+            "option": "-fenforce-eh-specs",
+            "description": "Generate code to check exception specifications."
+        },
+        {
+            "option": "-fenum-int-equiv",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fexceptions",
+            "description": "Enable exception handling."
+        },
+        {
+            "option": "-fexpensive-optimizations",
+            "description": "Perform a number of minor, expensive optimizations."
+        },
+        {
+            "option": "-fext-numeric-literals",
+            "description": "Interpret imaginary, fixed-point, or other gnu number suffix as the corresponding number"
+        },
+        {
+            "option": "-fextended-identifiers",
+            "description": "Permit universal character names (\\u and \\U) in identifiers."
+        },
+        {
+            "option": "-fextern-tls-init",
+            "description": "Support dynamic initialization of thread-local variables in a different translation unit."
+        },
+        {
+            "option": "-fexternal-templates",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-ffast-math",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-ffat-lto-objects",
+            "description": "Output lto objects containing both the intermediate language and binary output."
+        },
+        {
+            "option": "-ffinite-loops",
+            "description": "Assume that loops with an exit will terminate and not loop indefinitely."
+        },
+        {
+            "option": "-ffinite-math-only",
+            "description": "Assume no NaNs or infinities are generated."
+        },
+        {
+            "option": "-ffloat-store",
+            "description": "Don't allocate floats and doubles in extended-precision registers."
+        },
+        {
+            "option": "-ffold-simple-inlines",
+            "description": "Fold calls to simple inline functions."
+        },
+        {
+            "option": "-ffor-scope",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fforce-addr",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fforward-propagate",
+            "description": "Perform a forward propagation pass on RTL."
+        },
+        {
+            "option": "-ffp-int-builtin-inexact",
+            "description": "Allow built-in functions ceil, floor, round, trunc to raise \"inexact\" exceptions."
+        },
+        {
+            "option": "-ffreestanding",
+            "description": "Do not assume that standard C libraries and \"main\" exist."
+        },
+        {
+            "option": "-ffriend-injection",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-ffunction-cse",
+            "description": "Allow function addresses to be held in registers."
+        },
+        {
+            "option": "-ffunction-sections",
+            "description": "Place each function into its own section."
+        },
+        {
+            "option": "-fgcse",
+            "description": "Perform global common subexpression elimination."
+        },
+        {
+            "option": "-fgcse-after-reload",
+            "description": "Perform global common subexpression elimination after register allocation has finished."
+        },
+        {
+            "option": "-fgcse-las",
+            "description": "Perform redundant load after store elimination in global common subexpression elimination."
+        },
+        {
+            "option": "-fgcse-lm",
+            "description": "Perform enhanced load motion during global common subexpression elimination."
+        },
+        {
+            "option": "-fgcse-sm",
+            "description": "Perform store motion after global common subexpression elimination."
+        },
+        {
+            "option": "-fgimple",
+            "description": "Enable parsing GIMPLE."
+        },
+        {
+            "option": "-fgnu-keywords",
+            "description": "Recognize GNU-defined keywords."
+        },
+        {
+            "option": "-fgnu-tm",
+            "description": "Enable support for GNU transactional memory."
+        },
+        {
+            "option": "-fgnu-unique",
+            "description": "Use STB_GNU_UNIQUE if supported by the assembler."
+        },
+        {
+            "option": "-fgnu89-inline",
+            "description": "Use traditional GNU semantics for inline functions."
+        },
+        {
+            "option": "-fgraphite",
+            "description": "Enable in and out of Graphite representation."
+        },
+        {
+            "option": "-fgraphite-identity",
+            "description": "Enable Graphite Identity transformation."
+        },
+        {
+            "option": "-fguess-branch-probability",
+            "description": "Enable guessing of branch probabilities."
+        },
+        {
+            "option": "-fguiding-decls",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fhandle-exceptions",
+            "description": "Same as -fexceptions.  Uses of this option are diagnosed."
+        },
+        {
+            "option": "-fharden-compares",
+            "description": "Harden conditionals not used in branches, checking reversed conditions."
+        },
+        {
+            "option": "-fhelp",
+            "description": "Same as --help."
+        },
+        {
+            "option": "-fhelp=",
+            "description": "Same as --help=."
+        },
+        {
+            "option": "-fhoist-adjacent-loads",
+            "description": "Enable hoisting adjacent loads to encourage generating conditional move instructions."
+        },
+        {
+            "option": "-fhonor-std",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fhosted",
+            "description": "Assume normal C execution environment."
+        },
+        {
+            "option": "-fhuge-objects",
+            "description": "No longer supported."
+        },
+        {
+            "option": "-fident",
+            "description": "Process #ident directives."
+        },
+        {
+            "option": "-fif-conversion",
+            "description": "Perform conversion of conditional jumps to branchless equivalents."
+        },
+        {
+            "option": "-fif-conversion2",
+            "description": "Perform conversion of conditional jumps to conditional execution."
+        },
+        {
+            "option": "-fimplement-inlines",
+            "description": "Export functions even if they can be inlined."
+        },
+        {
+            "option": "-fimplicit-constexpr",
+            "description": "Make inline functions constexpr by default."
+        },
+        {
+            "option": "-fimplicit-templates",
+            "description": "Emit implicit instantiations of templates."
+        },
+        {
+            "option": "-findirect-inlining",
+            "description": "Perform indirect inlining."
+        },
+        {
+            "option": "-finhibit-size-directive",
+            "description": "Do not generate .size directives."
+        },
+        {
+            "option": "-finline",
+            "description": "Enable inlining of function declared \"inline\", disabling disables all inlining."
+        },
+        {
+            "option": "-finline-atomics",
+            "description": "Inline __atomic operations when a lock free instruction sequence is available."
+        },
+        {
+            "option": "-finline-functions",
+            "description": "Integrate functions not declared \"inline\" into their callers when profitable."
+        },
+        {
+            "option": "-finline-limit-",
+            "description": "Same as -finline-limit=."
+        },
+        {
+            "option": "-finline-small-functions",
+            "description": "Integrate functions into their callers when code size is known not to grow."
+        },
+        {
+            "option": "-finstrument-functions",
+            "description": "Instrument function entry and exit with profiling calls."
+        },
+        {
+            "option": "-fipa-bit-cp",
+            "description": "Perform interprocedural bitwise constant propagation."
+        },
+        {
+            "option": "-fipa-cp",
+            "description": "Perform interprocedural constant propagation."
+        },
+        {
+            "option": "-fipa-cp-alignment",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fipa-cp-clone",
+            "description": "Perform cloning to make Interprocedural constant propagation stronger."
+        },
+        {
+            "option": "-fipa-icf",
+            "description": "Perform Identical Code Folding for functions and read-only variables."
+        },
+        {
+            "option": "-fipa-icf-functions",
+            "description": "Perform Identical Code Folding for functions."
+        },
+        {
+            "option": "-fipa-icf-variables",
+            "description": "Perform Identical Code Folding for variables."
+        },
+        {
+            "option": "-fipa-matrix-reorg",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-fipa-modref",
+            "description": "Perform interprocedural modref analysis."
+        },
+        {
+            "option": "-fipa-profile",
+            "description": "Perform interprocedural profile propagation."
+        },
+        {
+            "option": "-fipa-pta",
+            "description": "Perform interprocedural points-to analysis."
+        },
+        {
+            "option": "-fipa-pure-const",
+            "description": "Discover pure and const functions."
+        },
+        {
+            "option": "-fipa-ra",
+            "description": "Use caller save register across calls if possible."
+        },
+        {
+            "option": "-fipa-reference",
+            "description": "Discover read-only and non addressable static variables."
+        },
+        {
+            "option": "-fipa-sra",
+            "description": "Perform interprocedural reduction of aggregates."
+        },
+        {
+            "option": "-fipa-stack-alignment",
+            "description": "Reduce stack alignment on call sites if possible."
+        },
+        {
+            "option": "-fipa-strict-aliasing",
+            "description": "Assume strict aliasing rules apply across (uninlined) function boundaries."
+        },
+        {
+            "option": "-fipa-struct-reorg",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-fipa-vrp",
+            "description": "Perform IPA Value Range Propagation."
+        },
+        {
+            "option": "-fira-hoist-pressure",
+            "description": "Use IRA based register pressure calculation in RTL hoist optimizations."
+        },
+        {
+            "option": "-fira-loop-pressure",
+            "description": "Use IRA based register pressure calculation in RTL loop optimizations."
+        },
+        {
+            "option": "-fira-share-save-slots",
+            "description": "Share slots for saving different hard registers."
+        },
+        {
+            "option": "-fira-share-spill-slots",
+            "description": "Share stack slots for spilled pseudo-registers."
+        },
+        {
+            "option": "-fivopts",
+            "description": "Optimize induction variables on trees."
+        },
+        {
+            "option": "-fjump-tables",
+            "description": "Use jump tables for sufficiently large switch statements."
+        },
+        {
+            "option": "-fkeep-gc-roots-live",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fkeep-inline-functions",
+            "description": "Generate code for functions even if they are fully inlined."
+        },
+        {
+            "option": "-fkeep-static-consts",
+            "description": "Emit static const variables even if they are not used."
+        },
+        {
+            "option": "-fkeep-static-functions",
+            "description": "Generate code for static functions even if they are never called."
+        },
+        {
+            "option": "-flabels-ok",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-flang-info-module-cmi",
+            "description": "Note Compiled Module Interface pathnames."
+        },
+        {
+            "option": "-flang-info-module-cmi=",
+            "description": "Note Compiled Module Interface pathname of a specific module or header-unit."
+        },
+        {
+            "option": "-flarge-source-files",
+            "description": "Improve GCC's ability to track column numbers in large source files, at the expense of"
+        },
+        {
+            "option": "-flax-vector-conversions",
+            "description": "Allow implicit conversions between vectors with differing numbers of subparts and/or"
+        },
+        {
+            "option": "-fleading-underscore",
+            "description": "Give external symbols a leading underscore."
+        },
+        {
+            "option": "-flifetime-dse",
+            "description": "Tell DSE that the storage for a C++ object is dead when the constructor starts and when the"
+        },
+        {
+            "option": "-flimit-function-alignment",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-flive-patching",
+            "description": "Same as -flive-patching=inline-clone."
+        },
+        {
+            "option": "-flive-range-shrinkage",
+            "description": "Relief of register pressure through live range shrinkage."
+        },
+        {
+            "option": "-floop-block",
+            "description": "Enable loop nest transforms.  Same as -floop-nest-optimize.  Same as -floop-nest-optimize."
+        },
+        {
+            "option": "-floop-flatten",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-floop-interchange",
+            "description": "Enable loop interchange on trees."
+        },
+        {
+            "option": "-floop-nest-optimize",
+            "description": "Enable the loop nest optimizer."
+        },
+        {
+            "option": "-floop-optimize",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-floop-parallelize-all",
+            "description": "Mark all loops as parallel."
+        },
+        {
+            "option": "-floop-strip-mine",
+            "description": "Enable loop nest transforms.  Same as -floop-nest-optimize.  Same as -floop-nest-optimize."
+        },
+        {
+            "option": "-floop-unroll-and-jam",
+            "description": "Perform unroll-and-jam on loops."
+        },
+        {
+            "option": "-flra-remat",
+            "description": "Do CFG-sensitive rematerialization in LRA."
+        },
+        {
+            "option": "-flto",
+            "description": "Enable link-time optimization."
+        },
+        {
+            "option": "-flto-odr-type-merging",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-flto-partition=",
+            "description": "Specify the algorithm to partition symbols and vars at linktime."
+        },
+        {
+            "option": "-flto-report",
+            "description": "Report various link-time optimization statistics."
+        },
+        {
+            "option": "-flto-report-wpa",
+            "description": "Report various link-time optimization statistics for WPA only."
+        },
+        {
+            "option": "-flto=",
+            "description": "Link-time optimization with number of parallel jobs or jobserver."
+        },
+        {
+            "option": "-fmath-errno",
+            "description": "Set errno after built-in math functions."
+        },
+        {
+            "option": "-fmax-include-depth=",
+            "description": "fmax-include-depth=<number> Set the maximum depth of the nested #include."
+        },
+        {
+            "option": "-fmem-report",
+            "description": "Report on permanent memory allocation."
+        },
+        {
+            "option": "-fmem-report-wpa",
+            "description": "Report on permanent memory allocation in WPA only."
+        },
+        {
+            "option": "-fmerge-all-constants",
+            "description": "Attempt to merge identical constants and constant variables."
+        },
+        {
+            "option": "-fmerge-constants",
+            "description": "Attempt to merge identical constants across compilation units."
+        },
+        {
+            "option": "-fmerge-debug-strings",
+            "description": "Attempt to merge identical debug strings across compilation units."
+        },
+        {
+            "option": "-fmodule-header",
+            "description": "Enable C++ header module (experimental)."
+        },
+        {
+            "option": "-fmodule-header=",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fmodule-implicit-inline",
+            "description": "Member functions defined within their class are inline in module purview."
+        },
+        {
+            "option": "-fmodule-lazy",
+            "description": "Enable lazy module importing."
+        },
+        {
+            "option": "-fmodule-mapper=",
+            "description": "Mapper for module to CMI files."
+        },
+        {
+            "option": "-fmodule-only",
+            "description": "Only emit Compiled Module Interface."
+        },
+        {
+            "option": "-fmodule-version-ignore",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fmodules-ts",
+            "description": "Enable C++ modules-ts (experimental)."
+        },
+        {
+            "option": "-fmodulo-sched",
+            "description": "Perform SMS based modulo scheduling before the first scheduling pass."
+        },
+        {
+            "option": "-fmove-loop-invariants",
+            "description": "Move loop invariant computations out of loops."
+        },
+        {
+            "option": "-fmove-loop-stores",
+            "description": "Move stores out of loops."
+        },
+        {
+            "option": "-fms-extensions",
+            "description": "Don't warn about uses of Microsoft extensions."
+        },
+        {
+            "option": "-fmudflap",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fmudflapir",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fmudflapth",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fmultiflags",
+            "description": "Building block for specs-based multilib-aware TFLAGS."
+        },
+        {
+            "option": "-fname-mangling-version-",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fnew-abi",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fnew-inheriting-ctors",
+            "description": "Implement C++17 inheriting constructor semantics."
+        },
+        {
+            "option": "-fnew-ttp-matching",
+            "description": "Implement resolution of DR 150 for matching of template template arguments."
+        },
+        {
+            "option": "-fno-modules",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fno-threadsafe-statics",
+            "description": "Do not generate thread-safe code for initializing local statics."
+        },
+        {
+            "option": "-fnon-call-exceptions",
+            "description": "Support synchronous non-call exceptions."
+        },
+        {
+            "option": "-fnonansi-builtins",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fnonnull-objects",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fnothrow-opt",
+            "description": "Treat a throw() exception specification as noexcept to improve code size."
+        },
+        {
+            "option": "-fomit-frame-pointer",
+            "description": "When possible do not generate stack frames."
+        },
+        {
+            "option": "-fopenacc",
+            "description": "Enable OpenACC."
+        },
+        {
+            "option": "-fopenacc-dim=",
+            "description": "Specify default OpenACC compute dimensions."
+        },
+        {
+            "option": "-fopenmp",
+            "description": "Enable OpenMP (implies -frecursive in Fortran)."
+        },
+        {
+            "option": "-fopenmp-simd",
+            "description": "Enable OpenMP's SIMD directives."
+        },
+        {
+            "option": "-fopenmp-target-simd-clone",
+            "description": "Same as -fopenmp-target-simd-clone=any (or, in negated form, -fopenmp-target-simd-"
+        },
+        {
+            "option": "-foperator-names",
+            "description": "Recognize C++ keywords like \"compl\" and \"xor\"."
+        },
+        {
+            "option": "-fopt-info",
+            "description": "Enable all optimization info dumps on stderr."
+        },
+        {
+            "option": "-foptimize-register-move",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-foptimize-sibling-calls",
+            "description": "Optimize sibling and tail recursive calls."
+        },
+        {
+            "option": "-foptimize-strlen",
+            "description": "Enable string length optimizations on trees."
+        },
+        {
+            "option": "-foptional-diags",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fpack-struct",
+            "description": "Pack structure members together without holes."
+        },
+        {
+            "option": "-fpartial-inlining",
+            "description": "Perform partial inlining."
+        },
+        {
+            "option": "-fpcc-struct-return",
+            "description": "Return small aggregates in memory, not registers."
+        },
+        {
+            "option": "-fpch-deps",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fpch-preprocess",
+            "description": "Look for and use PCH files even when preprocessing."
+        },
+        {
+            "option": "-fpeel-loops",
+            "description": "Perform loop peeling."
+        },
+        {
+            "option": "-fpeephole",
+            "description": "Enable machine specific peephole optimizations."
+        },
+        {
+            "option": "-fpeephole2",
+            "description": "Enable an RTL peephole pass before sched2."
+        },
+        {
+            "option": "-fpermissive",
+            "description": "Downgrade conformance errors to warnings."
+        },
+        {
+            "option": "-fplan9-extensions",
+            "description": "Enable Plan 9 language extensions."
+        },
+        {
+            "option": "-fplt",
+            "description": "Use PLT for PIC calls (-fno-plt: load the address from GOT at call site)."
+        },
+        {
+            "option": "-fplugin=",
+            "description": "Specify a plugin to load."
+        },
+        {
+            "option": "-fpost-ipa-mem-report",
+            "description": "Report on memory allocation before interprocedural optimization."
+        },
+        {
+            "option": "-fpre-ipa-mem-report",
+            "description": "Report on memory allocation before interprocedural optimization."
+        },
+        {
+            "option": "-fpredictive-commoning",
+            "description": "Run predictive commoning optimization."
+        },
+        {
+            "option": "-fprefetch-loop-arrays",
+            "description": "Generate prefetch instructions, if available, for arrays in loops."
+        },
+        {
+            "option": "-fpreprocessed",
+            "description": "Treat the input file as already preprocessed."
+        },
+        {
+            "option": "-fpretty-templates",
+            "description": "Do not pretty-print template specializations as the template signature followed by the"
+        },
+        {
+            "option": "-fprintf-return-value",
+            "description": "Treat known sprintf return values as constants."
+        },
+        {
+            "option": "-fprofile",
+            "description": "Enable basic program profiling code."
+        },
+        {
+            "option": "-fprofile-abs-path",
+            "description": "Generate absolute source path names for gcov."
+        },
+        {
+            "option": "-fprofile-arcs",
+            "description": "Insert arc-based program profiling code."
+        },
+        {
+            "option": "-fprofile-correction",
+            "description": "Enable correction of flow inconsistent profile data input."
+        },
+        {
+            "option": "-fprofile-dir=",
+            "description": "Set the top-level directory for storing the profile data. The default is 'pwd'."
+        },
+        {
+            "option": "-fprofile-exclude-files=",
+            "description": "Instrument only functions from files whose name does not match any of the regular"
+        },
+        {
+            "option": "-fprofile-filter-files=",
+            "description": "Instrument only functions from files whose name matches any of the regular expressions"
+        },
+        {
+            "option": "-fprofile-generate",
+            "description": "Enable common options for generating profile info for profile feedback directed"
+        },
+        {
+            "option": "-fprofile-generate=",
+            "description": "Enable common options for generating profile info for profile feedback directed"
+        },
+        {
+            "option": "-fprofile-info-section",
+            "description": "Register the profile information in the .gcov_info section instead of using a constructor/"
+        },
+        {
+            "option": "-fprofile-info-section=",
+            "description": "Register the profile information in the specified section instead of using a constructor/"
+        },
+        {
+            "option": "-fprofile-note=",
+            "description": "Select the name for storing the profile note file."
+        },
+        {
+            "option": "-fprofile-partial-training",
+            "description": "Do not assume that functions never executed during the train run are cold."
+        },
+        {
+            "option": "-fprofile-prefix-path=",
+            "description": "Remove prefix from absolute path before mangling name for -fprofile-generate= and -fprofile-"
+        },
+        {
+            "option": "-fprofile-report",
+            "description": "Report on consistency of profile."
+        },
+        {
+            "option": "-fprofile-use",
+            "description": "Enable common options for performing profile feedback directed optimizations."
+        },
+        {
+            "option": "-fprofile-use=",
+            "description": "Enable common options for performing profile feedback directed optimizations, and set"
+        },
+        {
+            "option": "-fprofile-values",
+            "description": "Insert code to profile values of expressions."
+        },
+        {
+            "option": "-frandom-seed",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-freciprocal-math",
+            "description": "Same as -fassociative-math for expressions which include division."
+        },
+        {
+            "option": "-frecord-gcc-switches",
+            "description": "Record gcc command line switches in the object file."
+        },
+        {
+            "option": "-free",
+            "description": "Turn on Redundant Extensions Elimination pass."
+        },
+        {
+            "option": "-freg-struct-return",
+            "description": "Return small aggregates in registers."
+        },
+        {
+            "option": "-fregmove",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-frename-registers",
+            "description": "Perform a register renaming optimization pass."
+        },
+        {
+            "option": "-freorder-blocks",
+            "description": "Reorder basic blocks to improve code placement."
+        },
+        {
+            "option": "-freorder-functions",
+            "description": "Reorder functions to improve code placement."
+        },
+        {
+            "option": "-frepo",
+            "description": "Removed in GCC 10.  This switch has no effect."
+        },
+        {
+            "option": "-freport-bug",
+            "description": "Collect and dump debug information into temporary file if ICE in C/C++ compiler occurred."
+        },
+        {
+            "option": "-frequire-return-statement",
+            "description": "Functions which return values must end with return statements."
+        },
+        {
+            "option": "-frerun-cse-after-loop",
+            "description": "Add a common subexpression elimination pass after loop optimizations."
+        },
+        {
+            "option": "-frerun-loop-opt",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-frounding-math",
+            "description": "Disable optimizations that assume default FP rounding behavior."
+        },
+        {
+            "option": "-frtti",
+            "description": "Generate run time type descriptor information."
+        },
+        {
+            "option": "-fsave-optimization-record",
+            "description": "Write a SRCFILE.opt-record.json file detailing what optimizations were performed."
+        },
+        {
+            "option": "-fsched-group-heuristic",
+            "description": "Enable the group heuristic in the scheduler."
+        },
+        {
+            "option": "-fsched-interblock",
+            "description": "Enable scheduling across basic blocks."
+        },
+        {
+            "option": "-fsched-pressure",
+            "description": "Enable register pressure sensitive insn scheduling."
+        },
+        {
+            "option": "-fsched-rank-heuristic",
+            "description": "Enable the rank heuristic in the scheduler."
+        },
+        {
+            "option": "-fsched-spec",
+            "description": "Allow speculative motion of non-loads."
+        },
+        {
+            "option": "-fsched-spec-load",
+            "description": "Allow speculative motion of some loads."
+        },
+        {
+            "option": "-fsched-stalled-insns",
+            "description": "Allow premature scheduling of queued insns."
+        },
+        {
+            "option": "-fsched-stalled-insns-dep",
+            "description": "Set dependence distance checking in premature scheduling of queued insns."
+        },
+        {
+            "option": "-fsched2-use-superblocks",
+            "description": "If scheduling post reload, do superblock scheduling."
+        },
+        {
+            "option": "-fsched2-use-traces",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fschedule-fusion",
+            "description": "Perform a target dependent instruction fusion optimization pass."
+        },
+        {
+            "option": "-fschedule-insns",
+            "description": "Reschedule instructions before register allocation."
+        },
+        {
+            "option": "-fschedule-insns2",
+            "description": "Reschedule instructions after register allocation."
+        },
+        {
+            "option": "-fsection-anchors",
+            "description": "Access data in the same section from shared anchor points."
+        },
+        {
+            "option": "-fsee",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fsel-sched-pipelining",
+            "description": "Perform software pipelining of inner loops during selective scheduling."
+        },
+        {
+            "option": "-fselective-scheduling",
+            "description": "Schedule instructions using selective scheduling algorithm."
+        },
+        {
+            "option": "-fselective-scheduling2",
+            "description": "Run selective scheduling after reload."
+        },
+        {
+            "option": "-fself-test=",
+            "description": "Run self-tests, using the given path to locate test files."
+        },
+        {
+            "option": "-fsemantic-interposition",
+            "description": "Allow interposing function (or variables) by ones with different semantics (or initializer)"
+        },
+        {
+            "option": "-fshort-enums",
+            "description": "Use the narrowest integer type possible for enumeration types."
+        },
+        {
+            "option": "-fshort-wchar",
+            "description": "Force the underlying type for \"wchar_t\" to be \"unsigned short\"."
+        },
+        {
+            "option": "-fshow-column",
+            "description": "Show column numbers in diagnostics, when available.  Default on."
+        },
+        {
+            "option": "-fshrink-wrap",
+            "description": "Emit function prologues only before parts of the function that need it, rather than at the"
+        },
+        {
+            "option": "-fshrink-wrap-separate",
+            "description": "Shrink-wrap parts of the prologue and epilogue separately."
+        },
+        {
+            "option": "-fsignaling-nans",
+            "description": "Disable optimizations observable by IEEE signaling NaNs."
+        },
+        {
+            "option": "-fsigned-bitfields",
+            "description": "When \"signed\" or \"unsigned\" is not given make the bitfield signed."
+        },
+        {
+            "option": "-fsigned-char",
+            "description": "Make \"char\" signed by default."
+        },
+        {
+            "option": "-fsigned-zeros",
+            "description": "Disable floating point optimizations that ignore the IEEE signedness of zero."
+        },
+        {
+            "option": "-fsized-deallocation",
+            "description": "Enable C++14 sized deallocation support."
+        },
+        {
+            "option": "-fsplit-ivs-in-unroller",
+            "description": "Split lifetimes of induction variables when loops are unrolled."
+        },
+        {
+            "option": "-fsplit-loops",
+            "description": "Perform loop splitting."
+        },
+        {
+            "option": "-fsplit-paths",
+            "description": "Split paths leading to loop backedges."
+        },
+        {
+            "option": "-fsplit-stack",
+            "description": "Generate discontiguous stack frames."
+        },
+        {
+            "option": "-fsplit-wide-types",
+            "description": "Split wide types into independent registers."
+        },
+        {
+            "option": "-fsplit-wide-types-early",
+            "description": "Split wide types into independent registers earlier."
+        },
+        {
+            "option": "-fsquangle",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fssa-backprop",
+            "description": "Enable backward propagation of use properties at the SSA level."
+        },
+        {
+            "option": "-fssa-phiopt",
+            "description": "Optimize conditional patterns using SSA PHI nodes."
+        },
+        {
+            "option": "-fstack-check",
+            "description": "Insert stack checking code into the program.  Same as -fstack-check=specific.  Same as"
+        },
+        {
+            "option": "-fstack-clash-protection",
+            "description": "Insert code to probe each page of stack space as it is allocated to protect from stack-clash"
+        },
+        {
+            "option": "-fstack-limit",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fstack-protector",
+            "description": "Use propolice as a stack protection method."
+        },
+        {
+            "option": "-fstack-protector-all",
+            "description": "Use a stack protection method for every function."
+        },
+        {
+            "option": "-fstack-protector-explicit",
+            "description": "Use stack protection method only for functions with the stack_protect attribute."
+        },
+        {
+            "option": "-fstack-protector-strong",
+            "description": "Use a smart stack protection method for certain functions."
+        },
+        {
+            "option": "-fstack-usage",
+            "description": "Output stack usage information on a per-function basis."
+        },
+        {
+            "option": "-fstats",
+            "description": "Display statistics accumulated during compilation."
+        },
+        {
+            "option": "-fstdarg-opt",
+            "description": "Optimize amount of stdarg registers saved to stack at start of function."
+        },
+        {
+            "option": "-fstore-merging",
+            "description": "Merge adjacent stores."
+        },
+        {
+            "option": "-fstrength-reduce",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fstrict-aliasing",
+            "description": "Assume strict aliasing rules apply."
+        },
+        {
+            "option": "-fstrict-enums",
+            "description": "Assume that values of enumeration type are always within the minimum range of that type."
+        },
+        {
+            "option": "-fstrict-flex-arrays",
+            "description": "Same as -fstrict-flex-arrays=3 (or, in negated form, -fstrict-flex-arrays=0)."
+        },
+        {
+            "option": "-fstrict-overflow",
+            "description": "Treat signed overflow as undefined.  Negated as -fwrapv -fwrapv-pointer."
+        },
+        {
+            "option": "-fstrict-prototype",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fstrong-eval-order",
+            "description": "Follow the C++17 evaluation order requirements for assignment expressions, shift, member"
+        },
+        {
+            "option": "-fstrong-eval-order=",
+            "description": "Follow the C++17 evaluation order requirements for assignment expressions, shift, member"
+        },
+        {
+            "option": "-fsync-libcalls",
+            "description": "Implement __atomic operations via libcalls to legacy __sync functions."
+        },
+        {
+            "option": "-fsyntax-only",
+            "description": "Check for syntax errors, then stop."
+        },
+        {
+            "option": "-ftabstop=",
+            "description": "-ftabstop=<number>      Distance between tab stops for column reporting."
+        },
+        {
+            "option": "-ftarget-help",
+            "description": "Same as --target-help."
+        },
+        {
+            "option": "-ftemplate-depth-",
+            "description": "Same as -ftemplate-depth=."
+        },
+        {
+            "option": "-ftest-coverage",
+            "description": "Create data files needed by \"gcov\"."
+        },
+        {
+            "option": "-fthis-is-variable",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fthread-jumps",
+            "description": "Perform jump threading optimizations."
+        },
+        {
+            "option": "-ftime-report",
+            "description": "Report the time taken by each compiler pass."
+        },
+        {
+            "option": "-ftime-report-details",
+            "description": "Record times taken by sub-phases separately."
+        },
+        {
+            "option": "-ftoplevel-reorder",
+            "description": "Reorder top level functions, variables, and asms."
+        },
+        {
+            "option": "-ftracer",
+            "description": "Perform superblock formation via tail duplication."
+        },
+        {
+            "option": "-ftrack-macro-expansion",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-ftrampolines",
+            "description": "For targets that normally need trampolines for nested functions, always generate them"
+        },
+        {
+            "option": "-ftrapping-math",
+            "description": "Assume floating-point operations can trap."
+        },
+        {
+            "option": "-ftrapv",
+            "description": "Trap for signed overflow in addition, subtraction and multiplication."
+        },
+        {
+            "option": "-ftree-bit-ccp",
+            "description": "Enable SSA-BIT-CCP optimization on trees."
+        },
+        {
+            "option": "-ftree-builtin-call-dce",
+            "description": "Enable conditional dead code elimination for builtin calls."
+        },
+        {
+            "option": "-ftree-ccp",
+            "description": "Enable SSA-CCP optimization on trees."
+        },
+        {
+            "option": "-ftree-ch",
+            "description": "Enable loop header copying on trees."
+        },
+        {
+            "option": "-ftree-coalesce-vars",
+            "description": "Enable SSA coalescing of user variables."
+        },
+        {
+            "option": "-ftree-copy-prop",
+            "description": "Enable copy propagation on trees."
+        },
+        {
+            "option": "-ftree-copyrename",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-cselim",
+            "description": "Transform condition stores into unconditional ones."
+        },
+        {
+            "option": "-ftree-dce",
+            "description": "Enable SSA dead code elimination optimization on trees."
+        },
+        {
+            "option": "-ftree-dominator-opts",
+            "description": "Enable dominator optimizations."
+        },
+        {
+            "option": "-ftree-dse",
+            "description": "Enable dead store elimination."
+        },
+        {
+            "option": "-ftree-forwprop",
+            "description": "Enable forward propagation on trees."
+        },
+        {
+            "option": "-ftree-fre",
+            "description": "Enable Full Redundancy Elimination (FRE) on trees."
+        },
+        {
+            "option": "-ftree-loop-distribution",
+            "description": "Enable loop distribution on trees."
+        },
+        {
+            "option": "-ftree-loop-if-convert",
+            "description": "Convert conditional jumps in innermost loops to branchless equivalents."
+        },
+        {
+            "option": "-ftree-loop-im",
+            "description": "Enable loop invariant motion on trees."
+        },
+        {
+            "option": "-ftree-loop-ivcanon",
+            "description": "Create canonical induction variables in loops."
+        },
+        {
+            "option": "-ftree-loop-linear",
+            "description": "Enable loop nest transforms.  Same as -floop-nest-optimize.  Same as -floop-nest-optimize."
+        },
+        {
+            "option": "-ftree-loop-optimize",
+            "description": "Enable loop optimizations on tree level."
+        },
+        {
+            "option": "-ftree-loop-vectorize",
+            "description": "Enable loop vectorization on trees."
+        },
+        {
+            "option": "-ftree-lrs",
+            "description": "Perform live range splitting during the SSA->normal pass."
+        },
+        {
+            "option": "-ftree-partial-pre",
+            "description": "In SSA-PRE optimization on trees, enable partial-partial redundancy elimination."
+        },
+        {
+            "option": "-ftree-phiprop",
+            "description": "Enable hoisting loads from conditional pointers."
+        },
+        {
+            "option": "-ftree-pre",
+            "description": "Enable SSA-PRE optimization on trees."
+        },
+        {
+            "option": "-ftree-pta",
+            "description": "Perform function-local points-to analysis on trees."
+        },
+        {
+            "option": "-ftree-reassoc",
+            "description": "Enable reassociation on tree level."
+        },
+        {
+            "option": "-ftree-salias",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-scev-cprop",
+            "description": "Enable copy propagation of scalar-evolution information."
+        },
+        {
+            "option": "-ftree-sink",
+            "description": "Enable SSA code sinking on trees."
+        },
+        {
+            "option": "-ftree-slp-vectorize",
+            "description": "Enable basic block vectorization (SLP) on trees."
+        },
+        {
+            "option": "-ftree-slsr",
+            "description": "Perform straight-line strength reduction."
+        },
+        {
+            "option": "-ftree-sra",
+            "description": "Perform scalar replacement of aggregates."
+        },
+        {
+            "option": "-ftree-store-ccp",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-store-copy-prop",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-switch-conversion",
+            "description": "Perform conversions of switch initializations."
+        },
+        {
+            "option": "-ftree-tail-merge",
+            "description": "Enable tail merging on trees."
+        },
+        {
+            "option": "-ftree-ter",
+            "description": "Replace temporary expressions in the SSA->normal pass."
+        },
+        {
+            "option": "-ftree-vect-loop-version",
+            "description": "Does nothing. Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-vectorize",
+            "description": "Enable vectorization on trees."
+        },
+        {
+            "option": "-ftree-vectorizer-verbose=",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-ftree-vrp",
+            "description": "Perform Value Range Propagation on trees."
+        },
+        {
+            "option": "-funconstrained-commons",
+            "description": "Assume common declarations may be overridden with ones with a larger trailing array."
+        },
+        {
+            "option": "-funit-at-a-time",
+            "description": "Compile whole compilation unit at a time."
+        },
+        {
+            "option": "-funreachable-traps",
+            "description": "Trap on __builtin_unreachable instead of using it for optimization."
+        },
+        {
+            "option": "-funroll-all-loops",
+            "description": "Perform loop unrolling for all loops."
+        },
+        {
+            "option": "-funroll-loops",
+            "description": "Perform loop unrolling when iteration count is known."
+        },
+        {
+            "option": "-funsigned-bitfields",
+            "description": "When \"signed\" or \"unsigned\" is not given make the bitfield unsigned."
+        },
+        {
+            "option": "-funsigned-char",
+            "description": "Make \"char\" unsigned by default."
+        },
+        {
+            "option": "-funswitch-loops",
+            "description": "Perform loop unswitching."
+        },
+        {
+            "option": "-funwind-tables",
+            "description": "Just generate unwind tables for exception handling."
+        },
+        {
+            "option": "-fuse-cxa-atexit",
+            "description": "Use __cxa_atexit to register destructors."
+        },
+        {
+            "option": "-fuse-ld=bfd",
+            "description": "Use the bfd linker instead of the default linker."
+        },
+        {
+            "option": "-fuse-ld=gold",
+            "description": "Use the gold linker instead of the default linker."
+        },
+        {
+            "option": "-fuse-ld=lld",
+            "description": "Use the lld LLVM linker instead of the default linker."
+        },
+        {
+            "option": "-fuse-ld=mold",
+            "description": "Use the Modern linker (MOLD) linker instead of the default linker."
+        },
+        {
+            "option": "-fuse-linker-plugin",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fvar-tracking",
+            "description": "Perform variable tracking."
+        },
+        {
+            "option": "-fvar-tracking-assignments",
+            "description": "Perform variable tracking by annotating assignments."
+        },
+        {
+            "option": "-fvar-tracking-uninit",
+            "description": "Perform variable tracking and also tag variables that are uninitialized."
+        },
+        {
+            "option": "-fvect-cost-model",
+            "description": "Enables the dynamic vectorizer cost model.  Preserved for backward compatibility.  Same as"
+        },
+        {
+            "option": "-fverbose-asm",
+            "description": "Add extra commentary to assembler output."
+        },
+        {
+            "option": "-fversion",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fvpt",
+            "description": "Use expression value profiles in optimizations."
+        },
+        {
+            "option": "-fvtable-gc",
+            "description": "No longer supported."
+        },
+        {
+            "option": "-fvtable-thunks",
+            "description": "No longer supported."
+        },
+        {
+            "option": "-fvtable-verify=",
+            "description": "Validate vtable pointers before using them."
+        },
+        {
+            "option": "-fvtv-counts",
+            "description": "Output vtable verification counters."
+        },
+        {
+            "option": "-fvtv-debug",
+            "description": "Output vtable verification pointer sets information."
+        },
+        {
+            "option": "-fweak",
+            "description": "Emit common-like symbols as weak symbols."
+        },
+        {
+            "option": "-fweb",
+            "description": "Construct webs and split unrelated uses of single variable."
+        },
+        {
+            "option": "-fwhole-program",
+            "description": "Perform whole program optimizations."
+        },
+        {
+            "option": "-fworking-directory",
+            "description": "Generate a #line directive pointing at the current working directory."
+        },
+        {
+            "option": "-fwrapv",
+            "description": "Assume signed arithmetic overflow wraps around."
+        },
+        {
+            "option": "-fwrapv-pointer",
+            "description": "Assume pointer overflow wraps around."
+        },
+        {
+            "option": "-fxref",
+            "description": "No longer supported."
+        },
+        {
+            "option": "-fzee",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-fzero-call-used-regs=",
+            "description": "Clear call-used registers upon function return."
+        },
+        {
+            "option": "-fzero-initialized-in-bss",
+            "description": "Put zero initialized data in the bss section."
+        },
+        {
+            "option": "-mstv",
+            "description": "Disable Scalar to Vector optimization pass transforming 64-bit integer computations into a"
+        }
+    ],
+    "Linking": [
+        {
+            "option": "-lang-asm",
+            "description": "This option lacks documentation."
+        }
+    ],
+    "VisibilityAndABI": [
+        {
+            "option": "-fPIC",
+            "description": "Generate position-independent code if possible (large mode)."
+        },
+        {
+            "option": "-fPIE",
+            "description": "Generate position-independent code for executables if possible (large mode)."
+        },
+        {
+            "option": "-fpic",
+            "description": "Generate position-independent code if possible (small mode)."
+        },
+        {
+            "option": "-fpie",
+            "description": "Generate position-independent code for executables if possible (small mode)."
+        },
+        {
+            "option": "-fvisibility-ms-compat",
+            "description": "Changes visibility to match Microsoft Visual Studio by default."
+        }
+    ],
+    "Sanitizers": [
+        {
+            "option": "-fsanitize-coverage=",
+            "description": "Select type of coverage sanitization."
+        },
+        {
+            "option": "-fsanitize-recover",
+            "description": "This switch is deprecated; use -fsanitize-recover= instead."
+        },
+        {
+            "option": "-fsanitize-recover=",
+            "description": "After diagnosing undefined behavior attempt to continue execution."
+        },
+        {
+            "option": "-fsanitize-trap",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-fsanitize-trap=",
+            "description": "Use traps instead of diagnostics of undefined behavior sanitizers."
+        },
+        {
+            "option": "-fsanitize=",
+            "description": "Select what to sanitize."
+        }
+    ],
+    "Debugging": [
+        {
+            "option": "-g",
+            "description": "Generate debug information in default format."
+        },
+        {
+            "option": "-gas-loc-support",
+            "description": "Assume assembler support for (DWARF2+) .loc directives."
+        },
+        {
+            "option": "-gas-locview-support",
+            "description": "Assume assembler support for view in (DWARF2+) .loc directives."
+        },
+        {
+            "option": "-gbtf",
+            "description": "Generate BTF debug information at default level."
+        },
+        {
+            "option": "-gcoff",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gcoff1",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gcoff2",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gcoff3",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gcolumn-info",
+            "description": "Record DW_AT_decl_column and DW_AT_call_column in DWARF."
+        },
+        {
+            "option": "-gctf",
+            "description": "Generate CTF debug information at default level."
+        },
+        {
+            "option": "-gdescribe-dies",
+            "description": "Add description attributes to some DWARF DIEs that have no name attribute."
+        },
+        {
+            "option": "-gdwarf",
+            "description": "Generate debug information in default version of DWARF format."
+        },
+        {
+            "option": "-gdwarf-",
+            "description": "Generate debug information in DWARF v2 (or later) format."
+        },
+        {
+            "option": "-gdwarf32",
+            "description": "Use 32-bit DWARF format when emitting DWARF debug information."
+        },
+        {
+            "option": "-gdwarf64",
+            "description": "Use 64-bit DWARF format when emitting DWARF debug information."
+        },
+        {
+            "option": "-ggdb",
+            "description": "Generate debug information in default extended format."
+        },
+        {
+            "option": "-ggnu-pubnames",
+            "description": "Generate DWARF pubnames and pubtypes sections with GNU extensions."
+        },
+        {
+            "option": "-ginline-points",
+            "description": "Generate extended entry point information for inlined functions."
+        },
+        {
+            "option": "-gno-pubnames",
+            "description": "Don't generate DWARF pubnames and pubtypes sections."
+        },
+        {
+            "option": "-gpubnames",
+            "description": "Generate DWARF pubnames and pubtypes sections."
+        },
+        {
+            "option": "-grecord-gcc-switches",
+            "description": "Record gcc command line switches in DWARF DW_AT_producer."
+        },
+        {
+            "option": "-gsplit-dwarf",
+            "description": "Generate debug information in separate .dwo files."
+        },
+        {
+            "option": "-gstabs",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gstatement-frontiers",
+            "description": "Emit progressive recommended breakpoint locations."
+        },
+        {
+            "option": "-gstrict-dwarf",
+            "description": "Don't emit DWARF additions beyond selected version."
+        },
+        {
+            "option": "-gtoggle",
+            "description": "Toggle debug information generation."
+        },
+        {
+            "option": "-gvariable-location-views",
+            "description": "Augment variable location lists with progressive views."
+        },
+        {
+            "option": "-gvms",
+            "description": "Generate debug information in VMS format."
+        },
+        {
+            "option": "-gxcoff",
+            "description": "Does nothing.  Preserved for backward compatibility."
+        },
+        {
+            "option": "-gz",
+            "description": "Generate compressed debug sections."
+        }
+    ],
+    "TargetSpecific": [
+        {
+            "option": "-m128bit-long-double",
+            "description": "sizeof(long double) is 16."
+        },
+        {
+            "option": "-m16",
+            "description": "Generate 16bit i386 code."
+        },
+        {
+            "option": "-m32",
+            "description": "Generate 32bit i386 code."
+        },
+        {
+            "option": "-m3dnow",
+            "description": "Support 3DNow! built-in functions."
+        },
+        {
+            "option": "-m3dnowa",
+            "description": "Support Athlon 3Dnow! built-in functions."
+        },
+        {
+            "option": "-m64",
+            "description": "Generate 64bit x86-64 code."
+        },
+        {
+            "option": "-m80387",
+            "description": "Use hardware fp."
+        },
+        {
+            "option": "-m8bit-idiv",
+            "description": "Expand 32bit/64bit integer divide into 8bit unsigned integer divide with run-time check."
+        },
+        {
+            "option": "-m96bit-long-double",
+            "description": "sizeof(long double) is 12."
+        },
+        {
+            "option": "-mabi=",
+            "description": "Generate code that conforms to the given ABI."
+        },
+        {
+            "option": "-mabm",
+            "description": "Support code generation of Advanced Bit Manipulation (ABM) instructions."
+        },
+        {
+            "option": "-maccumulate-outgoing-args",
+            "description": "Reserve space for outgoing arguments in the function prologue."
+        },
+        {
+            "option": "-maddress-mode=",
+            "description": "Use given address mode."
+        },
+        {
+            "option": "-madx",
+            "description": "Support flag-preserving add-carry instructions."
+        },
+        {
+            "option": "-maes",
+            "description": "Support AES built-in functions and code generation."
+        },
+        {
+            "option": "-malign-data=",
+            "description": "Use the given data alignment."
+        },
+        {
+            "option": "-malign-double",
+            "description": "Align some doubles on dword boundary."
+        },
+        {
+            "option": "-malign-functions=",
+            "description": "Function starts are aligned to this power of 2."
+        },
+        {
+            "option": "-malign-jumps=",
+            "description": "Jump targets are aligned to this power of 2."
+        },
+        {
+            "option": "-malign-loops=",
+            "description": "Loop code aligned to this power of 2."
+        },
+        {
+            "option": "-malign-stringops",
+            "description": "Align destination of the string operations."
+        },
+        {
+            "option": "-mamx-bf16",
+            "description": "Support AMX-BF16 built-in functions and code generation."
+        },
+        {
+            "option": "-mamx-complex",
+            "description": "Support AMX-COMPLEX built-in functions and code generation."
+        },
+        {
+            "option": "-mamx-fp16",
+            "description": "Support AMX-FP16 built-in functions and code generation."
+        },
+        {
+            "option": "-mamx-int8",
+            "description": "Support AMX-INT8 built-in functions and code generation."
+        },
+        {
+            "option": "-mamx-tile",
+            "description": "Support AMX-TILE built-in functions and code generation."
+        },
+        {
+            "option": "-mandroid",
+            "description": "Generate code for the Android platform."
+        },
+        {
+            "option": "-march=",
+            "description": "Generate code for given CPU."
+        },
+        {
+            "option": "-masm=",
+            "description": "Use given assembler dialect."
+        },
+        {
+            "option": "-mavx",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2 and AVX built-in functions and code"
+        },
+        {
+            "option": "-mavx2",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and AVX2 built-in functions and"
+        },
+        {
+            "option": "-mavx5124fmaps",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX5124FMAPS"
+        },
+        {
+            "option": "-mavx5124vnniw",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX5124VNNIW"
+        },
+        {
+            "option": "-mavx512bf16",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512BF16 built-"
+        },
+        {
+            "option": "-mavx512bitalg",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512BITALG"
+        },
+        {
+            "option": "-mavx512bw",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512BW"
+        },
+        {
+            "option": "-mavx512cd",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512CD"
+        },
+        {
+            "option": "-mavx512dq",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512DQ"
+        },
+        {
+            "option": "-mavx512er",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512ER"
+        },
+        {
+            "option": "-mavx512f",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F built-in"
+        },
+        {
+            "option": "-mavx512fp16",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512-FP16"
+        },
+        {
+            "option": "-mavx512ifma",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512IFMA"
+        },
+        {
+            "option": "-mavx512pf",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512PF"
+        },
+        {
+            "option": "-mavx512vbmi",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512VBMI"
+        },
+        {
+            "option": "-mavx512vbmi2",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512VBMI2"
+        },
+        {
+            "option": "-mavx512vl",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512VL"
+        },
+        {
+            "option": "-mavx512vnni",
+            "description": "Support AVX512VNNI built-in functions and code generation."
+        },
+        {
+            "option": "-mavx512vp2intersect",
+            "description": "Support AVX512VP2INTERSECT built-in functions and code generation."
+        },
+        {
+            "option": "-mavx512vpopcntdq",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512VPOPCNTDQ"
+        },
+        {
+            "option": "-mavxifma",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and AVXIFMA built-in"
+        },
+        {
+            "option": "-mavxneconvert",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and AVXNECONVERT build-in"
+        },
+        {
+            "option": "-mavxvnni",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and AVXVNNI built-in"
+        },
+        {
+            "option": "-mavxvnniint8",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVXVNNIINT8 built-in"
+        },
+        {
+            "option": "-mbionic",
+            "description": "Use Bionic C library."
+        },
+        {
+            "option": "-mbmi",
+            "description": "Support BMI built-in functions and code generation."
+        },
+        {
+            "option": "-mbmi2",
+            "description": "Support BMI2 built-in functions and code generation."
+        },
+        {
+            "option": "-mcall-ms2sysv-xlogues",
+            "description": "Use libgcc stubs to save and restore registers clobbered by 64-bit Microsoft to System V ABI"
+        },
+        {
+            "option": "-mcet-switch",
+            "description": "Turn on CET instrumentation for switch statements that use a jump table and an indirect jump."
+        },
+        {
+            "option": "-mcld",
+            "description": "Generate cld instruction in the function prologue."
+        },
+        {
+            "option": "-mcldemote",
+            "description": "Support CLDEMOTE built-in functions and code generation."
+        },
+        {
+            "option": "-mclflushopt",
+            "description": "Support CLFLUSHOPT instructions."
+        },
+        {
+            "option": "-mclwb",
+            "description": "Support CLWB instruction."
+        },
+        {
+            "option": "-mclzero",
+            "description": "Support CLZERO built-in functions and code generation."
+        },
+        {
+            "option": "-mcmodel=",
+            "description": "Use given x86-64 code model."
+        },
+        {
+            "option": "-mcmpccxadd",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and CMPCCXADD build-in"
+        },
+        {
+            "option": "-mcpu=",
+            "description": "Same as -mtune=.  Uses of this option are diagnosed."
+        },
+        {
+            "option": "-mcrc32",
+            "description": "Support code generation of crc32 instruction."
+        },
+        {
+            "option": "-mcx16",
+            "description": "Support code generation of cmpxchg16b instruction."
+        },
+        {
+            "option": "-mdaz-ftz",
+            "description": "Set the FTZ and DAZ Flags."
+        },
+        {
+            "option": "-mdirect-extern-access",
+            "description": "Do not use GOT to access external symbols."
+        },
+        {
+            "option": "-mdispatch-scheduler",
+            "description": "Do dispatch scheduling if processor is bdver1, bdver2, bdver3, bdver4 or znver1 and Haifa"
+        },
+        {
+            "option": "-mdump-tune-features",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-menqcmd",
+            "description": "Support ENQCMD built-in functions and code generation."
+        },
+        {
+            "option": "-mf16c",
+            "description": "Support F16C built-in functions and code generation."
+        },
+        {
+            "option": "-mfancy-math-387",
+            "description": "Generate sin, cos, sqrt for FPU."
+        },
+        {
+            "option": "-mfentry",
+            "description": "Emit profiling counter call at function entry before prologue."
+        },
+        {
+            "option": "-mfentry-name=",
+            "description": "Set name of __fentry__ symbol called at function entry."
+        },
+        {
+            "option": "-mfentry-section=",
+            "description": "Set name of section to record mrecord-mcount calls."
+        },
+        {
+            "option": "-mfma",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and FMA built-in functions and code"
+        },
+        {
+            "option": "-mfma4",
+            "description": "Support FMA4 built-in functions and code generation."
+        },
+        {
+            "option": "-mforce-drap",
+            "description": "Always use Dynamic Realigned Argument Pointer (DRAP) to realign stack."
+        },
+        {
+            "option": "-mforce-indirect-call",
+            "description": "Make all function calls indirect."
+        },
+        {
+            "option": "-mfp-ret-in-387",
+            "description": "Return values of functions in FPU registers."
+        },
+        {
+            "option": "-mfpmath=",
+            "description": "Generate floating point mathematics using given instruction set."
+        },
+        {
+            "option": "-mfsgsbase",
+            "description": "Support FSGSBASE built-in functions and code generation."
+        },
+        {
+            "option": "-mfunction-return=",
+            "description": "Convert function return to call and return thunk."
+        },
+        {
+            "option": "-mfused-madd",
+            "description": "Same as -ffp-contract=fast (or, in negated form, -ffp-contract=off).  Uses of this option"
+        },
+        {
+            "option": "-mfxsr",
+            "description": "Support FXSAVE and FXRSTOR instructions."
+        },
+        {
+            "option": "-mgather",
+            "description": "Enable vectorization for gather instruction.  Same as -mtune-ctrl=."
+        },
+        {
+            "option": "-mgeneral-regs-only",
+            "description": "Generate code which uses only the general registers."
+        },
+        {
+            "option": "-mgfni",
+            "description": "Support GFNI built-in functions and code generation."
+        },
+        {
+            "option": "-mglibc",
+            "description": "Use GNU C library."
+        },
+        {
+            "option": "-mhard-float",
+            "description": "Use hardware fp."
+        },
+        {
+            "option": "-mharden-sls=",
+            "description": "Generate code to mitigate against straight line speculation."
+        },
+        {
+            "option": "-mhle",
+            "description": "Support Hardware Lock Elision prefixes."
+        },
+        {
+            "option": "-mhreset",
+            "description": "Support HRESET built-in functions and code generation."
+        },
+        {
+            "option": "-miamcu",
+            "description": "Generate code that conforms to Intel MCU psABI."
+        },
+        {
+            "option": "-mieee-fp",
+            "description": "Use IEEE math for fp comparisons."
+        },
+        {
+            "option": "-mincoming-stack-boundary=",
+            "description": "Assume incoming stack aligned to this power of 2."
+        },
+        {
+            "option": "-mindirect-branch-register",
+            "description": "Force indirect call and jump via register."
+        },
+        {
+            "option": "-mindirect-branch=",
+            "description": "Convert indirect call and jump to call and return thunks."
+        },
+        {
+            "option": "-minline-all-stringops",
+            "description": "Inline all known string operations."
+        },
+        {
+            "option": "-minstrument-return=",
+            "description": "Instrument function exit in instrumented functions with __fentry__."
+        },
+        {
+            "option": "-mintel-syntax",
+            "description": "Same as -masm=intel (or, in negated form, -masm=att).  Uses of this option are diagnosed."
+        },
+        {
+            "option": "-mkl",
+            "description": "Support KL built-in functions and code generation."
+        },
+        {
+            "option": "-mlam=",
+            "description": "-mlam=[none|u48|u57] Instrument meta data position in user data pointers."
+        },
+        {
+            "option": "-mlong-double-128",
+            "description": "Use 128-bit long double."
+        },
+        {
+            "option": "-mlong-double-64",
+            "description": "Use 64-bit long double."
+        },
+        {
+            "option": "-mlong-double-80",
+            "description": "Use 80-bit long double."
+        },
+        {
+            "option": "-mlwp",
+            "description": "Support LWP built-in functions and code generation."
+        },
+        {
+            "option": "-mlzcnt",
+            "description": "Support LZCNT built-in function and code generation."
+        },
+        {
+            "option": "-mmanual-endbr",
+            "description": "Insert ENDBR instruction at function entry only via cf_check attribute for CET"
+        },
+        {
+            "option": "-mmemcpy-strategy=",
+            "description": "Specify memcpy expansion strategy when expected size is known."
+        },
+        {
+            "option": "-mmemset-strategy=",
+            "description": "Specify memset expansion strategy when expected size is known."
+        },
+        {
+            "option": "-mmitigate-rop",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mmmx",
+            "description": "Support MMX built-in functions."
+        },
+        {
+            "option": "-mmovbe",
+            "description": "Support code generation of movbe instruction."
+        },
+        {
+            "option": "-mmovdir64b",
+            "description": "Support MOVDIR64B built-in functions and code generation."
+        },
+        {
+            "option": "-mmovdiri",
+            "description": "Support MOVDIRI built-in functions and code generation."
+        },
+        {
+            "option": "-mmove-max=",
+            "description": "Maximum number of bits that can be moved from memory to memory efficiently."
+        },
+        {
+            "option": "-mmpx",
+            "description": "Removed in GCC 9.  This switch has no effect."
+        },
+        {
+            "option": "-mms-bitfields",
+            "description": "Use native (MS) bitfield layout."
+        },
+        {
+            "option": "-mmusl",
+            "description": "Use musl C library."
+        },
+        {
+            "option": "-mmwait",
+            "description": "Support MWAIT and MONITOR built-in functions and code generation."
+        },
+        {
+            "option": "-mmwaitx",
+            "description": "Support MWAITX and MONITORX built-in functions and code generation."
+        },
+        {
+            "option": "-mneeded",
+            "description": "Emit GNU_PROPERTY_X86_ISA_1_NEEDED GNU property."
+        },
+        {
+            "option": "-mno-align-stringops",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mno-default",
+            "description": "Clear all tune features."
+        },
+        {
+            "option": "-mno-fancy-math-387",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mno-push-args",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mno-red-zone",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mno-sse4",
+            "description": "Do not support SSE4.1 and SSE4.2 built-in functions and code generation."
+        },
+        {
+            "option": "-mnop-mcount",
+            "description": "Generate mcount/__fentry__ calls as nops. To activate they need to be patched in."
+        },
+        {
+            "option": "-momit-leaf-frame-pointer",
+            "description": "Omit the frame pointer in leaf functions."
+        },
+        {
+            "option": "-mpc32",
+            "description": "Set 80387 floating-point precision to 32-bit."
+        },
+        {
+            "option": "-mpc64",
+            "description": "Set 80387 floating-point precision to 64-bit."
+        },
+        {
+            "option": "-mpc80",
+            "description": "Set 80387 floating-point precision to 80-bit."
+        },
+        {
+            "option": "-mpclmul",
+            "description": "Support PCLMUL built-in functions and code generation."
+        },
+        {
+            "option": "-mpcommit",
+            "description": "This option lacks documentation."
+        },
+        {
+            "option": "-mpconfig",
+            "description": "Support PCONFIG built-in functions and code generation."
+        },
+        {
+            "option": "-mpku",
+            "description": "Support PKU built-in functions and code generation."
+        },
+        {
+            "option": "-mpopcnt",
+            "description": "Support code generation of popcnt instruction."
+        },
+        {
+            "option": "-mprefer-avx128",
+            "description": "Use 128-bit AVX instructions instead of 256-bit AVX instructions in the auto-vectorizer."
+        },
+        {
+            "option": "-mprefer-vector-width=",
+            "description": "Use given register vector width instructions instead of maximum register width in the auto-"
+        },
+        {
+            "option": "-mprefetchi",
+            "description": "Support PREFETCHI built-in functions and code generation."
+        },
+        {
+            "option": "-mprefetchwt1",
+            "description": "Support PREFETCHWT1 built-in functions and code generation."
+        },
+        {
+            "option": "-mprfchw",
+            "description": "Support PREFETCHW instruction."
+        },
+        {
+            "option": "-mptwrite",
+            "description": "Support PTWRITE built-in functions and code generation."
+        },
+        {
+            "option": "-mpush-args",
+            "description": "Use push instructions to save outgoing arguments."
+        },
+        {
+            "option": "-mraoint",
+            "description": "Support RAOINT built-in functions and code generation."
+        },
+        {
+            "option": "-mrdpid",
+            "description": "Support RDPID built-in functions and code generation."
+        },
+        {
+            "option": "-mrdrnd",
+            "description": "Support RDRND built-in functions and code generation."
+        },
+        {
+            "option": "-mrdseed",
+            "description": "Support RDSEED instruction."
+        },
+        {
+            "option": "-mrecip",
+            "description": "Generate reciprocals instead of divss and sqrtss."
+        },
+        {
+            "option": "-mrecip=",
+            "description": "Control generation of reciprocal estimates."
+        },
+        {
+            "option": "-mrecord-mcount",
+            "description": "Generate __mcount_loc section with all mcount or __fentry__ calls."
+        },
+        {
+            "option": "-mrecord-return",
+            "description": "Generate a __return_loc section pointing to all return instrumentation code."
+        },
+        {
+            "option": "-mred-zone",
+            "description": "Use red-zone in the x86-64 code."
+        },
+        {
+            "option": "-mregparm=",
+            "description": "Number of registers used to pass integer arguments."
+        },
+        {
+            "option": "-mrelax-cmpxchg-loop",
+            "description": "Relax cmpxchg loop for atomic_fetch_{or,xor,and,nand} by adding load and cmp before cmpxchg,"
+        },
+        {
+            "option": "-mrtd",
+            "description": "Alternate calling convention."
+        },
+        {
+            "option": "-mrtm",
+            "description": "Support RTM built-in functions and code generation."
+        },
+        {
+            "option": "-msahf",
+            "description": "Support code generation of sahf instruction in 64bit x86-64 code."
+        },
+        {
+            "option": "-mscatter",
+            "description": "Enable vectorization for scatter instruction.  Same as -mtune-ctrl=."
+        },
+        {
+            "option": "-mserialize",
+            "description": "Support SERIALIZE built-in functions and code generation."
+        },
+        {
+            "option": "-msgx",
+            "description": "Support SGX built-in functions and code generation."
+        },
+        {
+            "option": "-msha",
+            "description": "Support SHA1 and SHA256 built-in functions and code generation."
+        },
+        {
+            "option": "-mshstk",
+            "description": "Enable shadow stack built-in functions from Control-flow Enforcement Technology (CET)."
+        },
+        {
+            "option": "-mskip-rax-setup",
+            "description": "Skip setting up RAX register when passing variable arguments."
+        },
+        {
+            "option": "-msoft-float",
+            "description": "Do not use hardware fp."
+        },
+        {
+            "option": "-msse",
+            "description": "Support MMX and SSE built-in functions and code generation."
+        },
+        {
+            "option": "-msse2",
+            "description": "Support MMX, SSE and SSE2 built-in functions and code generation."
+        },
+        {
+            "option": "-msse2avx",
+            "description": "Encode SSE instructions with VEX prefix."
+        },
+        {
+            "option": "-msse3",
+            "description": "Support MMX, SSE, SSE2 and SSE3 built-in functions and code generation."
+        },
+        {
+            "option": "-msse4",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 and SSE4.2 built-in functions and code"
+        },
+        {
+            "option": "-msse4.1",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3 and SSE4.1 built-in functions and code generation."
+        },
+        {
+            "option": "-msse4.2",
+            "description": "Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 and SSE4.2 built-in functions and code"
+        },
+        {
+            "option": "-msse4a",
+            "description": "Support MMX, SSE, SSE2, SSE3 and SSE4A built-in functions and code generation."
+        },
+        {
+            "option": "-msse5",
+            "description": "Same as -mavx.  Uses of this option are diagnosed."
+        },
+        {
+            "option": "-msseregparm",
+            "description": "Use SSE register passing conventions for SF and DF mode."
+        },
+        {
+            "option": "-mssse3",
+            "description": "Support MMX, SSE, SSE2, SSE3 and SSSE3 built-in functions and code generation."
+        },
+        {
+            "option": "-mstack-arg-probe",
+            "description": "Enable stack probing."
+        },
+        {
+            "option": "-mstack-protector-guard=",
+            "description": "Use given stack-protector guard."
+        },
+        {
+            "option": "-mstackrealign",
+            "description": "Realign stack in prologue."
+        },
+        {
+            "option": "-mstore-max=",
+            "description": "Maximum number of bits that can be stored to memory efficiently."
+        },
+        {
+            "option": "-mstringop-strategy=",
+            "description": "Chose strategy to generate stringop using."
+        },
+        {
+            "option": "-mtbm",
+            "description": "Support TBM built-in functions and code generation."
+        },
+        {
+            "option": "-mtls-dialect=",
+            "description": "Use given thread-local storage dialect."
+        },
+        {
+            "option": "-mtls-direct-seg-refs",
+            "description": "Use direct references against %gs when accessing tls data."
+        },
+        {
+            "option": "-mtsxldtrk",
+            "description": "Support TSXLDTRK built-in functions and code generation."
+        },
+        {
+            "option": "-mtune-ctrl=",
+            "description": "Fine grain control of tune features."
+        },
+        {
+            "option": "-mtune=",
+            "description": "Schedule code for given CPU."
+        },
+        {
+            "option": "-muclibc",
+            "description": "Use uClibc C library."
+        },
+        {
+            "option": "-muintr",
+            "description": "Support UINTR built-in functions and code generation."
+        },
+        {
+            "option": "-munroll-only-small-loops",
+            "description": "Enable conservative small loop unrolling."
+        },
+        {
+            "option": "-mvaes",
+            "description": "Support VAES built-in functions and code generation."
+        },
+        {
+            "option": "-mveclibabi=",
+            "description": "Vector library ABI to use."
+        },
+        {
+            "option": "-mvect8-ret-in-mem",
+            "description": "Return 8-byte vectors in memory."
+        },
+        {
+            "option": "-mvpclmulqdq",
+            "description": "Support VPCLMULQDQ built-in functions and code generation."
+        },
+        {
+            "option": "-mvzeroupper",
+            "description": "Generate vzeroupper instruction before a transfer of control flow out of the function."
+        },
+        {
+            "option": "-mwaitpkg",
+            "description": "Support WAITPKG built-in functions and code generation."
+        },
+        {
+            "option": "-mwbnoinvd",
+            "description": "Support WBNOINVD built-in functions and code generation."
+        },
+        {
+            "option": "-mwidekl",
+            "description": "Support WIDEKL built-in functions and code generation."
+        },
+        {
+            "option": "-mx32",
+            "description": "Generate 32bit x86-64 code."
+        },
+        {
+            "option": "-mxop",
+            "description": "Support XOP built-in functions and code generation."
+        },
+        {
+            "option": "-mxsave",
+            "description": "Support XSAVE and XRSTOR instructions."
+        },
+        {
+            "option": "-mxsavec",
+            "description": "Support XSAVEC instructions."
+        },
+        {
+            "option": "-mxsaveopt",
+            "description": "Support XSAVEOPT instruction."
+        },
+        {
+            "option": "-mxsaves",
+            "description": "Support XSAVES and XRSTORS instructions."
+        }
+    ]
+}
