@@ -250,7 +250,7 @@ def main():
                 }
 
         # Write equivalent configurations report
-        output_filename1 = "equivalent_shared_configurations.json"
+        output_filename1 = "sharedlib_symbol_analysis.json"
         print(f"Writing equivalent configurations to '{output_filename1}'...")
         with open(output_filename1, "w") as f:
             json.dump(equivalent_results, f, indent=4)
@@ -266,7 +266,7 @@ def main():
         cursor, variations_configs
     )
 
-    output_filename2 = "symbol_attribute_variations.json"
+    output_filename2 = "sharedlib_symbol_attribute_variations.json"
     print(f"Writing symbol variations to '{output_filename2}'...")
     with open(output_filename2, "w") as f:
         json.dump(symbol_variations_report, f, indent=4)
